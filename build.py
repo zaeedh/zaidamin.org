@@ -12369,6 +12369,13 @@ def build_all():
 
 
     # Generate Static Per-Article Clean Routes with Dedicated Open Graph Tags (/article/<slug>/)
+    active_slugs = {str(a.get("id") or "").strip() for a in articles_data if a.get("id")}
+    art_root_dir = DIST_DIR / "article"
+    if art_root_dir.exists():
+        for existing_dir in art_root_dir.iterdir():
+            if existing_dir.is_dir() and existing_dir.name not in active_slugs:
+                shutil.rmtree(existing_dir, ignore_errors=True)
+
     article_routes_count = 0
     for art in articles_data:
         slug = str(art.get("id") or "").strip()
