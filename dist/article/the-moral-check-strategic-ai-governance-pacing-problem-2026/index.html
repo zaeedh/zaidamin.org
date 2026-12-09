@@ -745,7 +745,9 @@
 
           }
 
-          const articles = await res.json();
+          const allArticles = await res.json();
+          const isPreview = urlParams.get('preview') === '1';
+          const articles = isPreview ? allArticles : allArticles.filter(a => a.visible !== false && !a.hidden);
 
 
 

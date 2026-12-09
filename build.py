@@ -53,6 +53,14 @@ def load_json(filename):
         return json.load(f)
 
 
+def load_visible_articles():
+    """Load only articles enabled for public display (visible != False and not hidden)."""
+    if not (DATA_DIR / "articles.json").exists():
+        return []
+    articles = load_json("articles.json")
+    return [a for a in articles if a.get("visible", True) is not False and not a.get("hidden", False)]
+
+
 
 def minify_css(css: str) -> str:
     """Enterprise-grade CSS minifier preserving calc, media queries, and animations."""
@@ -2314,7 +2322,7 @@ def get_spotlight_card_html():
 
 
 
-    articles = load_json("articles.json") if (DATA_DIR / "articles.json").exists() else []
+    articles = load_visible_articles()
 
     pubs = load_json("publications.json") if (DATA_DIR / "publications.json").exists() else []
 
@@ -2862,7 +2870,7 @@ def clean_tray_snippet(text, max_len=75):
 
 def get_portals_tray_carousel_html():
 
-    articles = load_json("articles.json") if (DATA_DIR / "articles.json").exists() else []
+    articles = load_visible_articles()
 
     pubs = load_json("publications.json") if (DATA_DIR / "publications.json").exists() else []
 
@@ -5778,7 +5786,7 @@ def generate_research_page():
 
     research = load_json("research.json")
 
-    articles = load_json("articles.json") if (DATA_DIR / "articles.json").exists() else []
+    articles = load_visible_articles()
 
 
 
@@ -10905,7 +10913,9 @@ def generate_article_reader_page(preloaded_article=None):
 
           }
 
-          const articles = await res.json();
+          const allArticles = await res.json();
+          const isPreview = params.get('preview') === '1';
+          const articles = isPreview ? allArticles : allArticles.filter(a => a.visible !== false && !a.hidden);
 
 
 
@@ -12215,7 +12225,7 @@ def build_all():
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
 
-    articles_data = load_json("articles.json") if (DATA_DIR / "articles.json").exists() else []
+    articles_data = load_visible_articles()
     ensure_og_social_cards(articles_data)
 
 
