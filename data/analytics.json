@@ -302,6 +302,27 @@
   },
   "page_traces": [
     {
+      "id": "tr-1797588829388",
+      "timestamp": "2026-12-18T10:13:49.388Z",
+      "path": "/article?id=viva-mitls-december-2026-international-postgraduate-defense&preview=1",
+      "title": "Article Reader | Dr. Zaid Amin | zaidamin.org",
+      "action": "PAGE_VIEW",
+      "post_id": "viva-mitls-december-2026-international-postgraduate-defense",
+      "visitor_id": "Reader-4A57D9",
+      "country": "MY",
+      "country_name": "Malaysia",
+      "colo": "KUL",
+      "device": "Desktop",
+      "browser": "Microsoft Edge",
+      "os": "Windows",
+      "timezone": "Asia/Kuala_Lumpur",
+      "language": "en-US",
+      "screen": "1280x800",
+      "referrer": "Internal Navigation",
+      "client_ip": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+    },
+    {
       "id": "tr-1796858614232",
       "timestamp": "2026-12-09T23:23:34.232Z",
       "path": "/",
@@ -10779,32 +10800,11 @@
       "referrer": "Direct Navigation",
       "client_ip": "::1",
       "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36"
-    },
-    {
-      "id": "tr-1794451531858",
-      "timestamp": "2026-11-12T02:45:31.858Z",
-      "path": "/talks",
-      "title": "Media & Talks",
-      "action": "PAGE_VIEW",
-      "post_id": "",
-      "visitor_id": "Reader-69C9E2",
-      "country": "MY",
-      "country_name": "Malaysia",
-      "colo": "KUL",
-      "device": "Desktop",
-      "browser": "Google Chrome",
-      "os": "Windows",
-      "timezone": "Asia/Kuala_Lumpur",
-      "language": "en-US",
-      "screen": "800x600",
-      "referrer": "Direct Navigation",
-      "client_ip": "::1",
-      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36"
     }
   ],
   "last_audit_sync": "2026-11-03",
   "notes": "Google Analytics 4 Measurement ID, Live Readership Telemetry Baseline, Timeline Trends & Access Traces",
-  "updated_at": "2026-12-10T06:23:34.239056",
+  "updated_at": "2026-12-18T18:13:49.413376",
   "post_reads": {
     "harmony-human-trusted-ai-and-resilient-multimodal-orchestration": 11,
     "kehidupan-pendidik-saat-pandemi-covid-19-part-i": 9,
@@ -10892,10 +10892,11 @@
     "uniten-master-viva-external-examiner-nist-csf-2026": 8,
     "sunway-guest-lecture-responsive-interfaces-digital-literacy-2026": 28,
     "the-moral-check-strategic-ai-governance-pacing-problem-2026": 19,
-    "icaisd-2026-harmony-trustworthy-ai-health-behavior-change": 8
+    "icaisd-2026-harmony-trustworthy-ai-health-behavior-change": 8,
+    "viva-mitls-december-2026-international-postgraduate-defense": 17
   },
   "server_live_hits": {
-    "MY": 502,
+    "MY": 503,
     "OTHER": 11
   }
 }
