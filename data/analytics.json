@@ -302,6 +302,27 @@
   },
   "page_traces": [
     {
+      "id": "tr-1797895913496",
+      "timestamp": "2026-12-21T23:31:53.496Z",
+      "path": "/article?id=pd-phdds-december-2026-hamdan-pass&preview=1",
+      "title": "PhD in Data Science Proposal Defence Milestone: Muhammad Hamdan Bin Hasan Gani Passes PD for CHAF Multi-Objective LLM Framework | Dr. Zaid Amin",
+      "action": "PAGE_VIEW",
+      "post_id": "pd-phdds-december-2026-hamdan-pass",
+      "visitor_id": "Reader-4A57D9",
+      "country": "MY",
+      "country_name": "Malaysia",
+      "colo": "KUL",
+      "device": "Desktop",
+      "browser": "Microsoft Edge",
+      "os": "Windows",
+      "timezone": "Asia/Kuala_Lumpur",
+      "language": "en-US",
+      "screen": "1280x800",
+      "referrer": "Internal Navigation",
+      "client_ip": "::1",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+    },
+    {
       "id": "tr-1797895746828",
       "timestamp": "2026-12-21T23:29:06.828Z",
       "path": "/article/pd-phdds-december-2026-hamdan-pass/",
@@ -10779,32 +10800,11 @@
       "referrer": "Direct Navigation",
       "client_ip": "::1",
       "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36"
-    },
-    {
-      "id": "tr-1794451589903",
-      "timestamp": "2026-11-12T02:46:29.903Z",
-      "path": "/research-team",
-      "title": "Research Team & Supervision Roster",
-      "action": "PAGE_VIEW",
-      "post_id": "",
-      "visitor_id": "Reader-51527B",
-      "country": "MY",
-      "country_name": "Malaysia",
-      "colo": "KUL",
-      "device": "Desktop",
-      "browser": "Google Chrome",
-      "os": "Windows",
-      "timezone": "Asia/Kuala_Lumpur",
-      "language": "en-US",
-      "screen": "800x600",
-      "referrer": "Direct Navigation",
-      "client_ip": "::1",
-      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36"
     }
   ],
   "last_audit_sync": "2026-11-03",
   "notes": "Google Analytics 4 Measurement ID, Live Readership Telemetry Baseline, Timeline Trends & Access Traces",
-  "updated_at": "2026-12-22T07:29:06.848880",
+  "updated_at": "2026-12-22T07:31:53.508560",
   "post_reads": {
     "harmony-human-trusted-ai-and-resilient-multimodal-orchestration": 11,
     "kehidupan-pendidik-saat-pandemi-covid-19-part-i": 9,
@@ -10895,10 +10895,10 @@
     "icaisd-2026-harmony-trustworthy-ai-health-behavior-change": 9,
     "viva-mitls-december-2026-international-postgraduate-defense": 17,
     "viva-phdis-december-2026-lai-ningrong-pass": 23,
-    "pd-phdds-december-2026-hamdan-pass": 17
+    "pd-phdds-december-2026-hamdan-pass": 18
   },
   "server_live_hits": {
-    "MY": 512,
+    "MY": 513,
     "OTHER": 11
   }
 }
