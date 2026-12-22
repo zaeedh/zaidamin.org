@@ -35,7 +35,8 @@
   // ============================================================================
   // 1. CINEMATIC DIP-TO-BLACK & SLOW ZOOM-IN / ZOOM-OUT DIRECTOR (BOTH BANNERS)
   // ============================================================================
-  let activeSlide = 0; // 0 = Storm Lighthouse, 1 = Conductor AI Orchestration
+  const initialAttr = Number(stage.getAttribute('data-active-slide'));
+  let activeSlide = initialAttr === 0 || initialAttr === 1 ? initialAttr : 1; // Default 1 = Conductor Orchestra first
   let isTransitioning = false;
   let cycleTimer = null;
 
@@ -1177,8 +1178,15 @@
     { passive: true }
   );
 
-  // Initialize cleanly (no zoom while resting; start full Storm quote from 0% before transitioning)
+  // Initialize cleanly based on initial active slide (default Slide 1 = Orchestra first, then Storm)
   resizeCanvas(true);
-  restartStormQuoteAnimation();
+  updateSlideIndicators(activeSlide);
+  if (activeSlide === 1) {
+    stopStormQuoteAnimation();
+    triggerBatonGenesisCascade();
+    ensureNeuralLoop();
+  } else {
+    restartStormQuoteAnimation();
+  }
   scheduleNextTransition();
 })();

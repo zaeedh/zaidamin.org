@@ -452,12 +452,12 @@
 
 
 
-    <!-- 2. Dual-Stage Hero Banner: Lighthouse Storm & Orchestrated AI Conductor (CMS Managed) -->
+    <!-- 2. Dual-Stage Hero Banner: AI Orchestration Conductor (Primary) & Lighthouse Storm (CMS Managed) -->
 
-    <section class="lighthouse-banner-frame banner-dual-stage storm-banner-hide-mobile-tablet" id="hero-banner-stage" data-visibility="desktop_only" data-active-slide="0">
+    <section class="lighthouse-banner-frame banner-dual-stage storm-banner-hide-mobile-tablet" id="hero-banner-stage" data-visibility="desktop_only" data-active-slide="1">
 
       <!-- Slide 0: Lighthouse Storm & Qur'an 31:27 -->
-      <div class="banner-slide banner-slide-storm is-active" data-slide="0" aria-hidden="false">
+      <div class="banner-slide banner-slide-storm" data-slide="0" aria-hidden="true">
         <picture>
 
         <source srcset="/assets/images/lighthouse-banner.webp" type="image/webp">
@@ -485,11 +485,11 @@
       </div>
       </div>
 
-      <!-- Slide 1: Conductor & AI Orchestration Neural Constellation -->
-      <div class="banner-slide banner-slide-conductor" data-slide="1" aria-hidden="true">
+      <!-- Slide 1: Conductor & AI Orchestration Neural Constellation (Default First View) -->
+      <div class="banner-slide banner-slide-conductor is-active" data-slide="1" aria-hidden="false">
         <picture class="conductor-picture">
           <source srcset="/assets/images/banner-conductor.webp?v=6" type="image/webp">
-          <img src="/assets/images/banner-conductor.jpg?v=6" class="conductor-bg-img" alt="AI Orchestration Conductor Guiding Scholarly Neural Network" width="2048" height="790" loading="lazy" decoding="async">
+          <img src="/assets/images/banner-conductor.jpg?v=6" class="conductor-bg-img" alt="AI Orchestration Conductor Guiding Scholarly Neural Network" width="2048" height="790" fetchpriority="high" decoding="async">
         </picture>
         <div class="conductor-ambient-veil" aria-hidden="true"></div>
         <canvas id="conductor-neural-canvas" aria-hidden="true"></canvas>
@@ -505,10 +505,10 @@
       <!-- Velvet Dip-to-Black Transition Curtain -->
       <div class="banner-blackout-curtain" id="banner-blackout-curtain" aria-hidden="true"></div>
 
-      <!-- Minimal Hairline Scene Switcher -->
+      <!-- Minimal Hairline Scene Switcher (1st: Orchestra, 2nd: Storm Lighthouse) -->
       <div class="banner-stage-dots" role="tablist" aria-label="Banner scenes">
-        <button type="button" class="banner-stage-dot is-active" data-target-slide="0" role="tab" aria-selected="true" aria-label="Lighthouse Storm Banner" title="Lighthouse Storm"></button>
-        <button type="button" class="banner-stage-dot" data-target-slide="1" role="tab" aria-selected="false" aria-label="Orchestrated AI Conductor Banner" title="Orchestrated AI"></button>
+        <button type="button" class="banner-stage-dot is-active" data-target-slide="1" role="tab" aria-selected="true" aria-label="AI Orchestration Conductor Banner" title="AI Orchestration"></button>
+        <button type="button" class="banner-stage-dot" data-target-slide="0" role="tab" aria-selected="false" aria-label="Lighthouse Storm Banner" title="Lighthouse Storm"></button>
       </div>
 
     </section>
@@ -822,7 +822,7 @@
 
   <script defer src="/assets/js/instant-nav.min.js?v=1.0"></script>
   <script defer src="/assets/js/rain-lighting.js?v=2.0"></script>
-  <script defer src="/assets/js/conductor-neural.js?v=5.3"></script>
+  <script defer src="/assets/js/conductor-neural.js?v=5.4"></script>
   <script defer src="/assets/js/main.min.js?v=7.7"></script>
 
 </body>
