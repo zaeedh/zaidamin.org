@@ -1177,15 +1177,42 @@ def get_page_header(active_page="home"):
 
 
 
-    storm_banner_rendered = f'''<!-- 2. Clean, Unobstructed Lighthouse Storm Banner (Option 1 Storm - CMS Managed) -->
+    storm_banner_rendered = f'''<!-- 2. Dual-Stage Hero Banner: Lighthouse Storm & Orchestrated AI Conductor (CMS Managed) -->
 
-    <section class="lighthouse-banner-frame {' '.join(vis_classes)}" data-visibility="{vis_mode}">
+    <section class="lighthouse-banner-frame banner-dual-stage {' '.join(vis_classes)}" id="hero-banner-stage" data-visibility="{vis_mode}" data-active-slide="0">
 
-      {media_html}
+      <!-- Slide 0: Lighthouse Storm & Qur'an 31:27 -->
+      <div class="banner-slide banner-slide-storm is-active" data-slide="0" aria-hidden="false">
+        {media_html}
+        {rain_canvas_html}
+        {quote_html}
+      </div>
 
-      {rain_canvas_html}
+      <!-- Slide 1: Conductor & AI Orchestration Neural Constellation -->
+      <div class="banner-slide banner-slide-conductor" data-slide="1" aria-hidden="true">
+        <picture class="conductor-picture">
+          <source srcset="/assets/images/banner-conductor.webp?v=6" type="image/webp">
+          <img src="/assets/images/banner-conductor.jpg?v=6" class="conductor-bg-img" alt="AI Orchestration Conductor Guiding Scholarly Neural Network" width="2048" height="790" loading="lazy" decoding="async">
+        </picture>
+        <div class="conductor-ambient-veil" aria-hidden="true"></div>
+        <canvas id="conductor-neural-canvas" aria-hidden="true"></canvas>
+        <div class="conductor-signature-mark">
+          <p class="conductor-quote-text">&ldquo;Humans remain the conductor guiding AI, not the other way around.&rdquo;</p>
+          <div class="conductor-sig-cite">
+            <span class="conductor-sig-line"></span>
+            <span class="conductor-sig-text">AI ORCHESTRATION &bull; HUMAN AGENCY</span>
+          </div>
+        </div>
+      </div>
 
-      {quote_html}
+      <!-- Velvet Dip-to-Black Transition Curtain -->
+      <div class="banner-blackout-curtain" id="banner-blackout-curtain" aria-hidden="true"></div>
+
+      <!-- Minimal Hairline Scene Switcher -->
+      <div class="banner-stage-dots" role="tablist" aria-label="Banner scenes">
+        <button type="button" class="banner-stage-dot is-active" data-target-slide="0" role="tab" aria-selected="true" aria-label="Lighthouse Storm Banner" title="Lighthouse Storm"></button>
+        <button type="button" class="banner-stage-dot" data-target-slide="1" role="tab" aria-selected="false" aria-label="Orchestrated AI Conductor Banner" title="Orchestrated AI"></button>
+      </div>
 
     </section>'''
 
@@ -2282,6 +2309,7 @@ def get_page_footer(show_visitor_stats=False):
 
   <script defer src="/assets/js/instant-nav.min.js?v=1.0"></script>
   <script defer src="/assets/js/rain-lighting.js?v=2.0"></script>
+  <script defer src="/assets/js/conductor-neural.js?v=5.3"></script>
   <script defer src="/assets/js/main.min.js?v=7.7"></script>
 
 </body>

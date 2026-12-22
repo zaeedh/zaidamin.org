@@ -795,9 +795,12 @@
     }
   }
 
+  const bannerFrameEl = canvas.closest('.lighthouse-banner-frame');
+
   function render() {
-    // Gracefully skip rendering when offscreen or tab is hidden (100% CPU/GPU savings during scroll)
-    if (!isBannerVisible || document.hidden || width === 0 || height === 0 || canvas.offsetParent === null) {
+    // Gracefully skip rendering when offscreen, tab is hidden, or Conductor slide is active (100% CPU/GPU savings)
+    const isConductorSlideActive = bannerFrameEl && bannerFrameEl.getAttribute('data-active-slide') === '1';
+    if (!isBannerVisible || document.hidden || isConductorSlideActive || width === 0 || height === 0 || canvas.offsetParent === null) {
       requestAnimationFrame(render);
       return;
     }

@@ -691,6 +691,239 @@ a {
 
 }
 
+/* ==========================================================================
+   DUAL-STAGE HERO BANNER: STORM LIGHTHOUSE <-> CONDUCTOR NEURAL CONSTELLATION
+   Velvet Dip-to-Black Transition • Golden Ratio 61.8% / 38.2% • Anti-AI-Slop
+   ========================================================================== */
+
+.banner-dual-stage {
+  background-color: #020d17;
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.10), 0 10px 34px rgba(0, 10, 24, 0.45);
+}
+
+.banner-dual-stage .banner-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 1;
+  transform: scale(1);
+  transform-origin: center center;
+  will-change: transform, opacity;
+  transition: none;
+}
+
+.banner-dual-stage .banner-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+/* Transition-only slow zoom: outgoing zooms in into blackout; incoming zooms out cleanly to 1.00 and rests still */
+.banner-dual-stage .banner-slide.is-zoom-out-exit {
+  transform: scale(1.048);
+  transition: transform 1.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.banner-dual-stage .banner-slide.is-zoom-enter-start {
+  transform: scale(1.048);
+  transition: none;
+}
+
+.banner-dual-stage .banner-slide.is-zoom-enter-settle {
+  transform: scale(1);
+  transition: transform 1.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.banner-slide-conductor {
+  background: linear-gradient(90deg, #031726 0%, #02121e 50%, #020d17 100%);
+  overflow: hidden;
+}
+
+.conductor-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.conductor-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  display: block;
+  border: none !important;
+  outline: none !important;
+  filter: none;
+}
+
+/* Deeper nocturnal Prussian ocean-teal edge integration (#031726 -> #020d17) */
+.conductor-ambient-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(1, 10, 18, 0.30) 0%, rgba(2, 18, 30, 0) 18%, rgba(2, 18, 30, 0) 80%, rgba(1, 8, 15, 0.46) 100%),
+    linear-gradient(90deg, rgba(2, 16, 28, 0.20) 0%, rgba(2, 18, 30, 0) 35%, rgba(2, 13, 23, 0) 75%, rgba(1, 8, 15, 0.28) 100%);
+}
+
+#conductor-neural-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  border-radius: 16px;
+}
+
+/* Harmonized editorial quote & signature mark (lower-right, aligned to Slide 0's 4.5% optical axis) */
+.conductor-signature-mark {
+  position: absolute;
+  right: clamp(28px, 4.5%, 44px);
+  bottom: clamp(24px, 6.2%, 34px);
+  max-width: clamp(300px, 34vw, 420px);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  text-align: right;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.55s,
+              transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+}
+
+.banner-slide-conductor.is-active .conductor-signature-mark {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.conductor-quote-text {
+  font-family: 'Lucida Bright', 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(0.84rem, 0.98vw, 0.96rem);
+  line-height: 1.50;
+  letter-spacing: 0.012em;
+  color: rgba(226, 237, 246, 0.93);
+  margin: 0;
+  text-shadow: 0 1.5px 10px rgba(2, 13, 23, 0.98);
+  text-wrap: balance;
+}
+
+.conductor-sig-cite {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  opacity: 0.84;
+}
+
+.conductor-sig-line {
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: rgba(212, 175, 55, 0.62);
+}
+
+.conductor-sig-text {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(0.58rem, 0.68vw, 0.68rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: rgba(252, 224, 155, 0.88);
+  text-transform: uppercase;
+  text-shadow: 0 1px 8px rgba(2, 13, 23, 0.96);
+}
+
+/* True Cinematic Dip-to-Black Curtain (Nocturnal Prussian Ocean Black-Out -> Black-In) */
+.banner-blackout-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: radial-gradient(ellipse at 50% 45%, #020d17 0%, #01060b 100%);
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 16px;
+  transition: opacity 1.15s cubic-bezier(0.45, 0, 0.25, 1);
+  will-change: opacity;
+}
+
+.banner-blackout-curtain.is-blackout {
+  opacity: 1;
+  transition: opacity 1.15s cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+.banner-blackout-curtain.is-revealing {
+  opacity: 0;
+  transition: opacity 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Minimal Hairline Scene Switcher (Anti-AI-Slop, aligned to 4.5% Golden Ratio left margin) */
+.banner-stage-dots {
+  position: absolute;
+  left: clamp(28px, 4.5%, 44px);
+  bottom: clamp(18px, 4.4%, 24px);
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.banner-stage-dot {
+  width: 20px;
+  height: 3px;
+  padding: 6px 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.banner-stage-dot:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.banner-stage-dot::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(226, 232, 240, 0.26);
+  transition: background 0.35s ease, opacity 0.35s ease;
+}
+
+.banner-stage-dot:hover::after {
+  background: rgba(252, 224, 155, 0.62);
+}
+
+.banner-stage-dot.is-active {
+  width: 32px;
+}
+
+.banner-stage-dot.is-active::after {
+  background: rgba(212, 175, 55, 0.88);
+}
+
+@media (max-width: 640px) {
+  .conductor-signature-mark {
+    display: none;
+  }
+}
+
 
 
 /* ==========================================================================
@@ -725,6 +958,20 @@ a {
 }
 
 .storm-quote-overlay:hover {
+  animation-play-state: paused;
+}
+
+/* Dual-stage synchronized single-cycle quote so Storm animation always finishes cleanly before transitioning */
+.banner-dual-stage .storm-quote-overlay {
+  animation: none;
+  opacity: 0;
+}
+
+.banner-dual-stage .storm-quote-overlay.is-quote-playing {
+  animation: quoteDriftFade 16s cubic-bezier(0.25, 1, 0.35, 1) 1 forwards;
+}
+
+.banner-dual-stage .storm-quote-overlay.is-quote-playing:hover {
   animation-play-state: paused;
 }
 
