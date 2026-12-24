@@ -1349,7 +1349,7 @@ def get_page_header(active_page="home"):
         <div class="epigraph-title-group">
 
           <h1 class="epigraph-title">
-            <a href="/" class="epigraph-scramble-link" id="epigraph-scramble-text" aria-label="Das Sein, Das Sollen &mdash; Path of Nobility" data-phrase-primary="{epigraph_title}" data-phrase-secondary="Path of Nobility">
+            <a href="/" class="epigraph-scramble-link" id="epigraph-scramble-text" aria-label="Das Sein, Das Sollen, Path of Nobility" data-phrase-primary="{epigraph_title}" data-phrase-secondary="Path of Nobility">
               <span class="epigraph-scramble-inner">{epigraph_title}</span>
             </a>
           </h1>
@@ -4079,13 +4079,13 @@ def generate_golden_ratio_home():
     if ph_front_webp.startswith("assets/"): ph_front_webp = "/" + ph_front_webp
     ph_front_png = portals_hdr.get("photo_front_fallback", ph_front_webp.replace(".webp", ".png") if ph_front_webp.endswith(".webp") else ph_front_webp)
     if ph_front_png.startswith("assets/"): ph_front_png = "/" + ph_front_png
-    ph_front_alt = portals_hdr.get("photo_front_alt", f"{ph_name} — Academic Portrait")
+    ph_front_alt = portals_hdr.get("photo_front_alt", f"{ph_name} - Academic Portrait")
 
     ph_back_webp = portals_hdr.get("photo_back", "/assets/images/portraits/portrait-2.webp")
     if ph_back_webp.startswith("assets/"): ph_back_webp = "/" + ph_back_webp
     ph_back_png = portals_hdr.get("photo_back_fallback", ph_back_webp.replace(".webp", ".png") if ph_back_webp.endswith(".webp") else ph_back_webp)
     if ph_back_png.startswith("assets/"): ph_back_png = "/" + ph_back_png
-    ph_back_alt = portals_hdr.get("photo_back_alt", f"{ph_name} — Secondary Portrait")
+    ph_back_alt = portals_hdr.get("photo_back_alt", f"{ph_name} - Secondary Portrait")
 
     ph_status_enabled = portals_hdr.get("status_dot_enabled", False)
     ph_status_text = portals_hdr.get("status_text", "Active Senior Lecturer & Researcher")

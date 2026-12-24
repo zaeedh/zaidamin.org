@@ -6,10 +6,10 @@
     "research_fields": "Digital Ethics • Behavior & Social Computing • HCI",
     "photo_front": "/assets/images/uploads/portrait_lib_1794243515476_photo_5.webp",
     "photo_front_fallback": "/assets/images/uploads/portrait_lib_1794243515476_photo_5.png",
-    "photo_front_alt": "Zaid Amin, Ph.D. — Academic Portrait",
+    "photo_front_alt": "Zaid Amin, Ph.D. - Academic Portrait",
     "photo_back": "/assets/images/portraits/portrait-2.webp",
     "photo_back_fallback": "/assets/images/portraits/portrait-2.png",
-    "photo_back_alt": "Zaid Amin, Ph.D. — Secondary Portrait",
+    "photo_back_alt": "Zaid Amin, Ph.D. - Secondary Portrait",
     "status_dot_enabled": false,
     "status_text": "Active International Lecturer & Researcher",
     "show_photo": true,
@@ -20,7 +20,7 @@
         "subtitle": "Academic Portrait",
         "url": "/assets/images/portraits/portrait-1.webp",
         "fallback": "/assets/images/portraits/portrait-1.png",
-        "alt": "Dr. Zaid Amin, Ph.D. — Academic Portrait"
+        "alt": "Dr. Zaid Amin, Ph.D. - Academic Portrait"
       },
       {
         "id": "portrait-2",
@@ -28,7 +28,7 @@
         "subtitle": "Singapore",
         "url": "/assets/images/portraits/portrait-2.webp",
         "fallback": "/assets/images/portraits/portrait-2.png",
-        "alt": "Dr. Zaid Amin, Ph.D. — Singapore"
+        "alt": "Dr. Zaid Amin, Ph.D. - Singapore"
       },
       {
         "id": "portrait-3",
@@ -36,7 +36,7 @@
         "subtitle": "Barelang Scenic",
         "url": "/assets/images/portraits/portrait-3.webp",
         "fallback": "/assets/images/portraits/portrait-3.png",
-        "alt": "Dr. Zaid Amin, Ph.D. — Barelang Scenic"
+        "alt": "Dr. Zaid Amin, Ph.D. - Barelang Scenic"
       },
       {
         "id": "portrait-4",
@@ -44,7 +44,7 @@
         "subtitle": "Dataran Merdeka KL",
         "url": "/assets/images/portraits/portrait-4.webp",
         "fallback": "/assets/images/portraits/portrait-4.png",
-        "alt": "Dr. Zaid Amin, Ph.D. — Dataran Merdeka KL"
+        "alt": "Dr. Zaid Amin, Ph.D. - Dataran Merdeka KL"
       },
       {
         "id": "portrait-1794243529996",
@@ -52,7 +52,7 @@
         "subtitle": "Library Portrait",
         "url": "/assets/images/uploads/portrait_lib_1794243515476_photo_5.webp",
         "fallback": "/assets/images/uploads/portrait_lib_1794243515476_photo_5.jpg",
-        "alt": "Dr. Zaid Amin, Ph.D. — Portrait 5"
+        "alt": "Dr. Zaid Amin, Ph.D. - Portrait 5"
       }
     ]
   },
