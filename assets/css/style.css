@@ -15121,62 +15121,74 @@ a {
 
 }
 
-/* Scholarly Epigraph Card (Anti-AI-Slop, Golden Ratio & Gestalt Proximity) */
+/* Scholarly Epigraph Card (Simple, Refined Anti-AI-Slop, Golden Ratio & Gestalt Proximity) */
 .article-reader-body .scholar-epigraph,
 .article-reader-body [class$="-epigraph"] {
   position: relative !important;
   text-align: left !important;
-  background: linear-gradient(160deg, rgba(10, 17, 32, 0.88) 0%, rgba(5, 11, 22, 0.94) 100%) !important;
-  border: 1px solid rgba(212, 175, 55, 0.22) !important;
-  border-left: 1px solid rgba(212, 175, 55, 0.22) !important;
-  border-radius: 12px !important;
-  padding: 24px 38px !important;
-  margin: 34px 0 !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22) !important;
+  background: linear-gradient(160deg, rgba(10, 17, 32, 0.78) 0%, rgba(5, 11, 22, 0.88) 100%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.20) !important;
+  border-left: 1px solid rgba(212, 175, 55, 0.20) !important;
+  border-radius: 10px !important;
+  padding: 26px 34px !important;
+  margin: 32px 0 !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18) !important;
   transition: border-color 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
               box-shadow 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
 }
 
 .article-reader-body .scholar-epigraph:hover,
 .article-reader-body [class$="-epigraph"]:hover {
-  border-color: rgba(212, 175, 55, 0.38) !important;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28) !important;
+  border-color: rgba(212, 175, 55, 0.34) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24) !important;
 }
 
 .article-reader-body .scholar-epigraph-kicker,
 .article-reader-body [class*="-epigraph-kicker"] {
-  display: inline-flex !important;
+  display: flex !important;
   align-items: center !important;
   gap: 10px !important;
   font-family: 'Cinzel', Georgia, serif !important;
-  font-size: 0.72rem !important;
+  font-size: 0.70rem !important;
   font-weight: 600 !important;
   letter-spacing: 0.14em !important;
+  line-height: 1.45 !important;
   text-transform: uppercase !important;
   color: #c59b27 !important;
   margin: 0 0 14px 0 !important;
+}
+
+.article-reader-body .scholar-epigraph-kicker svg,
+.article-reader-body [class*="-epigraph-kicker"] svg {
+  display: none !important;
 }
 
 .article-reader-body .scholar-epigraph-kicker::before,
 .article-reader-body [class*="-epigraph-kicker"]::before {
   content: "";
   display: inline-block;
-  width: 18px;
+  width: 16px;
   height: 1px;
-  background: rgba(212, 175, 55, 0.55);
+  background: rgba(212, 175, 55, 0.50);
   flex-shrink: 0;
 }
 
 .article-reader-body .scholar-epigraph-quote,
 .article-reader-body [class*="-epigraph-quote"] {
   font-family: 'Cormorant Garamond', Georgia, serif !important;
-  font-size: 1.32rem !important;
+  font-size: 1.28rem !important;
   font-weight: 500 !important;
   font-style: italic !important;
-  line-height: 1.62 !important;
-  color: #f8fafc !important;
+  line-height: 1.65 !important;
+  color: #f1f5f9 !important;
   margin: 0 0 16px 0 !important;
   text-wrap: balance;
+}
+
+.article-reader-body .scholar-epigraph-quote strong,
+.article-reader-body [class*="-epigraph-quote"] strong {
+  color: #fce09b !important;
+  font-weight: 600 !important;
 }
 
 .article-reader-body .scholar-epigraph-author,
@@ -15190,7 +15202,7 @@ a {
   color: #94a3b8 !important;
   padding-top: 12px !important;
   margin: 0 !important;
-  border-top: 1px solid rgba(212, 175, 55, 0.14) !important;
+  border-top: 1px solid rgba(212, 175, 55, 0.12) !important;
   text-wrap: balance;
 }
 
@@ -16838,37 +16850,43 @@ mark {
 .cms-visual-editor .scholar-epigraph,
 .cms-visual-editor [class$="-epigraph"] {
   text-align: left !important;
-  background: linear-gradient(160deg, rgba(10, 17, 32, 0.88) 0%, rgba(5, 11, 22, 0.94) 100%) !important;
-  border: 1px solid rgba(212, 175, 55, 0.22) !important;
-  border-left: 1px solid rgba(212, 175, 55, 0.22) !important;
-  border-radius: 12px !important;
-  padding: 24px 38px !important;
+  background: linear-gradient(160deg, rgba(10, 17, 32, 0.78) 0%, rgba(5, 11, 22, 0.88) 100%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.20) !important;
+  border-left: 1px solid rgba(212, 175, 55, 0.20) !important;
+  border-radius: 10px !important;
+  padding: 26px 34px !important;
   margin: 28px 0 !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18) !important;
 }
 
 .cms-visual-editor .scholar-epigraph-kicker,
 .cms-visual-editor [class*="-epigraph-kicker"] {
-  display: inline-flex !important;
+  display: flex !important;
   align-items: center !important;
   gap: 10px !important;
   font-family: 'Cinzel', Georgia, serif !important;
-  font-size: 0.72rem !important;
+  font-size: 0.70rem !important;
   font-weight: 600 !important;
   letter-spacing: 0.14em !important;
+  line-height: 1.45 !important;
   text-transform: uppercase !important;
   color: #c59b27 !important;
   margin: 0 0 14px 0 !important;
 }
 
+.cms-visual-editor .scholar-epigraph-kicker svg,
+.cms-visual-editor [class*="-epigraph-kicker"] svg {
+  display: none !important;
+}
+
 .cms-visual-editor .scholar-epigraph-quote,
 .cms-visual-editor [class*="-epigraph-quote"] {
   font-family: 'Cormorant Garamond', Georgia, serif !important;
-  font-size: 1.32rem !important;
+  font-size: 1.28rem !important;
   font-weight: 500 !important;
   font-style: italic !important;
-  line-height: 1.62 !important;
-  color: #f8fafc !important;
+  line-height: 1.65 !important;
+  color: #f1f5f9 !important;
   margin: 0 0 16px 0 !important;
 }
 
@@ -16881,7 +16899,7 @@ mark {
   color: #94a3b8 !important;
   padding-top: 12px !important;
   margin: 0 !important;
-  border-top: 1px solid rgba(212, 175, 55, 0.14) !important;
+  border-top: 1px solid rgba(212, 175, 55, 0.12) !important;
 }
 
 
