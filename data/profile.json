@@ -69,6 +69,11 @@
   },
   "storm_banner": {
     "enabled": true,
+    "banner_slides": {
+      "conductor": true,
+      "storm": true,
+      "putrajaya": false
+    },
     "visibility_mode": "desktop_only",
     "hide_on_mobile": true,
     "hide_on_tablet": true,

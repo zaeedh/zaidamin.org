@@ -584,8 +584,8 @@ def get_html_head(
   <link rel="preload" href="/assets/fonts/Lucida-Bright-Italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/SF-Pro-Text-Medium.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="preload" as="style" href="/assets/css/style.min.css?v=7.7">
-  <link rel="stylesheet" href="/assets/css/style.min.css?v=7.7">
+  <link rel="preload" as="style" href="/assets/css/style.min.css?v=8.2">
+  <link rel="stylesheet" href="/assets/css/style.min.css?v=8.2">
 
   <!-- High-Definition Monogram Favicon Suite (Dr. Zaid Amin) -->
 
@@ -1061,11 +1061,35 @@ def get_page_header(active_page="home"):
 
 
 
-    # Option 1 Storm Banner Configuration (CMS Managed & Device Responsive)
+    # Option 1 Hero Banners Configuration (CMS Managed & Device Responsive)
 
     storm_cfg = profile.get("storm_banner", {})
 
     storm_enabled = storm_cfg.get("enabled", True)
+
+    slides_cfg = storm_cfg.get("banner_slides") if isinstance(storm_cfg.get("banner_slides"), dict) else {}
+
+    show_conductor = slides_cfg.get("conductor", True)
+
+    show_storm = slides_cfg.get("storm", True)
+
+    show_putrajaya = slides_cfg.get("putrajaya", False)  # Disabled by default; toggle in CMS
+
+    enabled_slides = []
+
+    if show_conductor:
+
+        enabled_slides.append(1)
+
+    if show_storm:
+
+        enabled_slides.append(0)
+
+    if show_putrajaya:
+
+        enabled_slides.append(2)
+
+    initial_slide = enabled_slides[0] if enabled_slides else 1
 
     vis_mode = storm_cfg.get("visibility_mode", "desktop_only")
 
@@ -1079,7 +1103,7 @@ def get_page_header(active_page="home"):
 
     vis_classes = []
 
-    if not storm_enabled or vis_mode == "hidden":
+    if not storm_enabled or vis_mode == "hidden" or not enabled_slides:
 
         vis_classes.append("storm-banner-disabled")
 
@@ -1177,19 +1201,15 @@ def get_page_header(active_page="home"):
 
 
 
-    storm_banner_rendered = f'''<!-- 2. Dual-Stage Hero Banner: AI Orchestration Conductor (Primary) & Lighthouse Storm (CMS Managed) -->
-
-    <section class="lighthouse-banner-frame banner-dual-stage {' '.join(vis_classes)}" id="hero-banner-stage" data-visibility="{vis_mode}" data-active-slide="1">
-
-      <!-- Slide 0: Lighthouse Storm & Qur'an 31:27 -->
-      <div class="banner-slide banner-slide-storm" data-slide="0" aria-hidden="true">
+    slide_storm_html = f'''      <!-- Slide 0: Lighthouse Storm & Qur'an 31:27 -->
+      <div class="banner-slide banner-slide-storm{' is-active' if initial_slide == 0 else ''}" data-slide="0" aria-hidden="{'false' if initial_slide == 0 else 'true'}">
         {media_html}
         {rain_canvas_html}
         {quote_html}
-      </div>
+      </div>''' if show_storm else ''
 
-      <!-- Slide 1: Conductor & AI Orchestration Neural Constellation (Default First View) -->
-      <div class="banner-slide banner-slide-conductor is-active" data-slide="1" aria-hidden="false">
+    slide_conductor_html = f'''      <!-- Slide 1: Conductor & AI Orchestration Neural Constellation -->
+      <div class="banner-slide banner-slide-conductor{' is-active' if initial_slide == 1 else ''}" data-slide="1" aria-hidden="{'false' if initial_slide == 1 else 'true'}">
         <picture class="conductor-picture">
           <source srcset="/assets/images/banner-conductor.webp?v=6" type="image/webp">
           <img src="/assets/images/banner-conductor.jpg?v=6" class="conductor-bg-img" alt="AI Orchestration Conductor Guiding Scholarly Neural Network" width="2048" height="790" fetchpriority="high" decoding="async">
@@ -1203,16 +1223,143 @@ def get_page_header(active_page="home"):
             <span class="conductor-sig-text">AI ORCHESTRATION &bull; HUMAN AGENCY</span>
           </div>
         </div>
-      </div>
+      </div>''' if show_conductor else ''
+
+    slide_rogue_html = f'''      <!-- Slide 2: Putrajaya Chronicle (6mm Cine-Film • Fast Cut-to-Cut • Kinetic Masked Sweeps • Burning Fuse) -->
+      <div class="banner-slide banner-slide-rogue{' is-active' if initial_slide == 2 else ''}" data-slide="2" aria-hidden="{'false' if initial_slide == 2 else 'true'}">
+        <div class="rogue-montage-stage" id="rogue-montage-stage">
+          <div class="rogue-camera-rig" id="rogue-camera-rig">
+          <!-- Act 1: Departure (Golden Ratio 38.2% | 61.8% Split) -->
+          <div class="rogue-act rogue-act-1" data-act="1">
+            <div class="rogue-panel rogue-p-left">
+              <img class="rogue-media rogue-img-a" data-src="/assets/images/uploads/putrajaya_masjid_besi_01.webp" alt="INTI International University Putra Nilai bus stop" decoding="async">
+            </div>
+            <div class="rogue-panel rogue-p-right">
+              <img class="rogue-media rogue-img-a" data-src="/assets/images/uploads/putrajaya_masjid_besi_03.webp" alt="KLIA Terminal 1 transit concourse" decoding="async">
+              <img class="rogue-media rogue-img-b" data-src="/assets/images/uploads/putrajaya_masjid_besi_08.webp" alt="KLIA Transit QR ticket to Putrajaya" decoding="async">
+            </div>
+          </div>
+
+          <!-- Act 2: In Transit (Rogue Nation 3-Slice Vertical Triptych + Live Train Video) -->
+          <div class="rogue-act rogue-act-2" data-act="2">
+            <div class="rogue-panel rogue-p-t1">
+              <img class="rogue-media rogue-img-a" data-src="/assets/images/uploads/putrajaya_masjid_besi_09.webp" alt="KLIA Transit Platform B" decoding="async">
+            </div>
+            <div class="rogue-panel rogue-p-t2">
+              <img class="rogue-media rogue-img-a rogue-is-motion" data-src="/assets/images/banner-rogue/clip_transit.webp" alt="Live view gliding past Malaysian greenery on KLIA Transit" decoding="async">
+            </div>
+            <div class="rogue-panel rogue-p-t3">
+              <img class="rogue-media rogue-img-a" data-src="/assets/images/uploads/putrajaya_masjid_besi_12.webp" alt="Passing Salak Tinggi station" decoding="async">
+              <img class="rogue-media rogue-img-b" data-src="/assets/images/uploads/putrajaya_masjid_besi_15.webp" alt="Arriving at Putrajaya Sentral" decoding="async">
+            </div>
+          </div>
+
+          <!-- Act 3: Crossing & Arrival (Asymmetric 3-Box Espionage Grid + Live Sanctuary Video) -->
+          <div class="rogue-act rogue-act-3" data-act="3">
+            <div class="rogue-stack-left">
+              <div class="rogue-panel rogue-p-top">
+                <img class="rogue-media rogue-img-a" data-src="/assets/images/uploads/putrajaya_masjid_besi_16.webp" alt="Bus T509 crossing Seri Wawasan Bridge" decoding="async">
+              </div>
+              <div class="rogue-panel rogue-p-bot">
+                <img class="rogue-media rogue-img-a" data-src="/assets/images/uploads/putrajaya_masjid_besi_19.webp" alt="Presint 2 boulevard approach to Masjid Besi" decoding="async">
+                <img class="rogue-media rogue-img-b" data-src="/assets/images/uploads/putrajaya_masjid_besi_25.webp" alt="Friday prayer inside Masjid Besi" decoding="async">
+              </div>
+            </div>
+            <div class="rogue-panel rogue-p-tall">
+              <img class="rogue-media rogue-img-a rogue-is-motion" data-src="/assets/images/banner-rogue/clip_sanctuary.webp" alt="Walking across marble halls inside Masjid Besi" decoding="async">
+            </div>
+          </div>
+
+          <!-- Act 4: Sanctuary & Horizon (Golden Ratio 61.8% Live Video Hero | 38.2% Dual Stack) -->
+          <div class="rogue-act rogue-act-4" data-act="4">
+            <div class="rogue-panel rogue-p-hero">
+              <img class="rogue-media rogue-img-a rogue-is-motion" data-src="/assets/images/banner-rogue/clip_arches.webp" alt="Sweeping pan across Masjid Besi stainless steel arches" decoding="async">
+              <img class="rogue-media rogue-img-b rogue-is-motion" data-src="/assets/images/banner-rogue/clip_boat.webp" alt="Traditional wooden cruise boat gliding across Putrajaya Lake" decoding="async">
+            </div>
+            <div class="rogue-stack-right">
+              <div class="rogue-panel rogue-p-rtop">
+                <img class="rogue-media rogue-img-a" data-src="/assets/images/uploads/putrajaya_masjid_besi_32.webp" alt="Panoramic view of Putrajaya Lake and Millennium Monument" decoding="async">
+              </div>
+              <div class="rogue-panel rogue-p-rbot">
+                <img class="rogue-media rogue-img-a" data-src="/assets/images/uploads/putrajaya_masjid_besi_29.webp" alt="Symmetrical stone portal of Masjid Besi" decoding="async">
+                <img class="rogue-media rogue-img-b" data-src="/assets/images/uploads/putrajaya_masjid_besi_38.webp" alt="Waterside view of Masjid Besi along Putrajaya Lake" decoding="async">
+              </div>
+            </div>
+          </div>
+
+          <!-- Act 5: Anamorphic Dusk Finale -->
+          <div class="rogue-act rogue-act-5" data-act="5">
+            <div class="rogue-panel rogue-p-cinema">
+              <img class="rogue-media rogue-img-a" data-src="/assets/images/uploads/putrajaya_masjid_besi_40.webp" alt="Fairy-lit evening food trucks by Masjid Besi" decoding="async">
+              <img class="rogue-media rogue-img-b" data-src="/assets/images/uploads/putrajaya_masjid_besi_32.webp" alt="Putrajaya Lake horizon at dusk" decoding="async">
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <div class="rogue-cinema-grade" aria-hidden="true"></div>
+        <div class="rogue-film-grain" aria-hidden="true"></div>
+
+        <!-- Monumental Left-to-Right Blended & Full-Banner Masked Kinetic Display Sweeps -->
+        <div class="rogue-kinetic-layer rogue-kinetic-layer-blend" aria-hidden="true">
+          <div class="rogue-kinetic-sweep rogue-sweep-1" data-kinetic-sweep="0">PUTRAJAYA</div>
+          <div class="rogue-kinetic-sweep rogue-sweep-2" data-kinetic-sweep="1">MASJID BESI</div>
+        </div>
+        <div class="rogue-kinetic-layer rogue-kinetic-layer-edge" aria-hidden="true">
+          <div class="rogue-kinetic-sweep rogue-sweep-1" data-kinetic-sweep="0">PUTRAJAYA</div>
+          <div class="rogue-kinetic-sweep rogue-sweep-2" data-kinetic-sweep="1">MASJID BESI</div>
+        </div>
+
+        <div class="rogue-cut-flash" id="rogue-cut-flash" aria-hidden="true"></div>
+        <canvas id="rogue-fuse-canvas" aria-hidden="true"></canvas>
+
+        <div class="rogue-title-lockup">
+          <div class="rogue-title-main">PUTRAJAYA CHRONICLE</div>
+          <p class="rogue-title-sub">From INTI Hostel to Masjid Besi, a public-transit holiday odyssey.</p>
+          <div class="rogue-title-meta">
+            <span class="rogue-meta-line"></span>
+            <a href="/article/holiday-journey-inti-hostel-to-masjid-besi-putrajaya-december-2026/" class="rogue-story-link">Read Photo Essay &nearr;</a>
+          </div>
+        </div>
+      </div>''' if show_putrajaya else ''
+
+    dot_meta = {
+        1: ("AI Orchestration Conductor Banner", "AI Orchestration"),
+        0: ("Lighthouse Storm Banner", "Lighthouse Storm"),
+        2: ("Putrajaya Chronicle Burning-Fuse Banner", "Putrajaya Chronicle"),
+    }
+    stage_dots_html = ''
+    if len(enabled_slides) > 1:
+        dot_buttons = []
+        for s_idx in enabled_slides:
+            d_label, d_title = dot_meta[s_idx]
+            is_init = (s_idx == initial_slide)
+            dot_buttons.append(
+                f'        <button type="button" class="banner-stage-dot{" is-active" if is_init else ""}" '
+                f'data-target-slide="{s_idx}" role="tab" aria-selected="{"true" if is_init else "false"}" '
+                f'aria-label="{d_label}" title="{d_title}"></button>'
+            )
+        stage_dots_html = (
+            '      <!-- Minimal Hairline Scene Switcher (CMS Controlled) -->\n'
+            '      <div class="banner-stage-dots" role="tablist" aria-label="Banner scenes">\n'
+            + '\n'.join(dot_buttons)
+            + '\n      </div>'
+        )
+
+    storm_banner_rendered = f'''<!-- 2. Multi-Stage Hero Banner (CMS Managed Slide Visibility) -->
+
+    <section class="lighthouse-banner-frame banner-dual-stage {' '.join(vis_classes)}" id="hero-banner-stage" data-visibility="{vis_mode}" data-active-slide="{initial_slide}">
+
+{slide_storm_html}
+
+{slide_conductor_html}
+
+{slide_rogue_html}
 
       <!-- Velvet Dip-to-Black Transition Curtain -->
       <div class="banner-blackout-curtain" id="banner-blackout-curtain" aria-hidden="true"></div>
 
-      <!-- Minimal Hairline Scene Switcher (1st: Orchestra, 2nd: Storm Lighthouse) -->
-      <div class="banner-stage-dots" role="tablist" aria-label="Banner scenes">
-        <button type="button" class="banner-stage-dot is-active" data-target-slide="1" role="tab" aria-selected="true" aria-label="AI Orchestration Conductor Banner" title="AI Orchestration"></button>
-        <button type="button" class="banner-stage-dot" data-target-slide="0" role="tab" aria-selected="false" aria-label="Lighthouse Storm Banner" title="Lighthouse Storm"></button>
-      </div>
+{stage_dots_html}
 
     </section>'''
 
@@ -2309,7 +2456,7 @@ def get_page_footer(show_visitor_stats=False):
 
   <script defer src="/assets/js/instant-nav.min.js?v=1.0"></script>
   <script defer src="/assets/js/rain-lighting.js?v=2.0"></script>
-  <script defer src="/assets/js/conductor-neural.js?v=5.4"></script>
+  <script defer src="/assets/js/conductor-neural.js?v=6.5"></script>
   <script defer src="/assets/js/main.min.js?v=7.7"></script>
 
 </body>

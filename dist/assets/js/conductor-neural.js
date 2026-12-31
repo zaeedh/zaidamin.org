@@ -18,32 +18,45 @@
 
   const slideStorm = stage.querySelector('.banner-slide-storm');
   const slideConductor = stage.querySelector('.banner-slide-conductor');
+  const slideRogue = stage.querySelector('.banner-slide-rogue');
   const stormQuote = slideStorm ? slideStorm.querySelector('.storm-quote-overlay') : null;
   const curtain = document.getElementById('banner-blackout-curtain');
   const canvas = document.getElementById('conductor-neural-canvas');
+  const rogueCanvas = document.getElementById('rogue-fuse-canvas');
   const dots = Array.from(stage.querySelectorAll('.banner-stage-dot'));
 
-  if (!slideStorm || !slideConductor || !curtain || !canvas) return;
+  const enabledSlides = [];
+  if (slideConductor) enabledSlides.push(1);
+  if (slideStorm) enabledSlides.push(0);
+  if (slideRogue) enabledSlides.push(2);
+  if (!enabledSlides.length || !curtain) return;
 
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  const ctx = canvas ? canvas.getContext('2d') : null;
 
   const prefersReducedMotion =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const motionScale = prefersReducedMotion ? 0.6 : 1.0;
 
   // ============================================================================
-  // 1. CINEMATIC DIP-TO-BLACK & SLOW ZOOM-IN / ZOOM-OUT DIRECTOR (BOTH BANNERS)
+  // 1. MULTI-STAGE VELVET BLACKOUT & TRANSITION ZOOM DIRECTOR (CMS-DRIVEN)
   // ============================================================================
   const initialAttr = Number(stage.getAttribute('data-active-slide'));
-  let activeSlide = initialAttr === 0 || initialAttr === 1 ? initialAttr : 1; // Default 1 = Conductor Orchestra first
+  let activeSlide = enabledSlides.includes(initialAttr) ? initialAttr : enabledSlides[0];
   let isTransitioning = false;
   let cycleTimer = null;
+
+  function getNextSlide(current) {
+    if (enabledSlides.length <= 1) return null;
+    const idx = enabledSlides.indexOf(current);
+    if (idx === -1) return enabledSlides[0];
+    return enabledSlides[(idx + 1) % enabledSlides.length];
+  }
 
   const TIMING = {
     stormFallbackHoldMs: 14500, // Used only if storm quote overlay is hidden in CMS
     postQuoteBreathMs: 2400,    // Serene unobstructed storm hold AFTER quote fully finishes before transitioning
     conductorHoldMs: 17000,     // Serene hold on Conductor to appreciate slow orchestral neural motion
+    rogueSequenceSec: 9.8,      // High-velocity 6mm fast cut-to-cut & kinetic masked sweep sequence
     blackOutMs: 1200,           // Smooth fade to midnight velvet + transition zoom
     blackBeatMs: 240,           // Quiet cinematic beat in darkness while swapping scenes
     blackInMs: 1400             // Smooth reveal + transition zoom settle
@@ -73,17 +86,21 @@
       // Let pure unobstructed storm & lighthouse sweep linger gracefully for ~2.4s before dipping to black
       cycleTimer = setTimeout(() => {
         if (activeSlide !== 0 || isTransitioning) return;
-        if (document.hidden || !isBannerInView) {
+        const nextIdx = getNextSlide(0);
+        if (document.hidden || !isBannerInView || nextIdx === null) {
           restartStormQuoteAnimation();
           return;
         }
-        transitionToSlide(1);
+        transitionToSlide(nextIdx);
       }, TIMING.postQuoteBreathMs);
     });
   }
 
   function getSlideEl(index) {
-    return index === 0 ? slideStorm : slideConductor;
+    if (index === 0 && slideStorm) return slideStorm;
+    if (index === 2 && slideRogue) return slideRogue;
+    if (index === 1 && slideConductor) return slideConductor;
+    return null;
   }
 
   function startTransitionExitZoom(slideEl) {
@@ -127,35 +144,51 @@
     // On Slide 0 with quote enabled, transition is strictly driven by quote `animationend`
     // so the storm & Qur'an quote animation NEVER gets cut mid-way.
     if (activeSlide === 0) {
+      if (slideRogue) hydrateRogueMedia(); // Quietly preload Slide 2 clips during Storm hold
       if (stormQuote) {
         return;
       }
+      const nextAfterStorm = getNextSlide(0);
+      if (nextAfterStorm === null) return;
       cycleTimer = setTimeout(() => {
         if (document.hidden || !isBannerInView) {
           scheduleNextTransition();
           return;
         }
-        transitionToSlide(1);
+        transitionToSlide(nextAfterStorm);
       }, TIMING.stormFallbackHoldMs);
       return;
     }
 
+    // On Slide 2 (Rogue Nation Putrajaya Chronicle), transition is driven cleanly
+    // when the burning fuse completes its full 5-act journey.
+    if (activeSlide === 2 && slideRogue) {
+      return;
+    }
+
     // On Slide 1 (Conductor), hold serenely and defer gently if user is hovering the neural field
+    const nextAfterConductor = getNextSlide(1);
+    if (nextAfterConductor === null) return;
     cycleTimer = setTimeout(() => {
       if (document.hidden || !isBannerInView || (activeSlide === 1 && pointer.active)) {
         scheduleNextTransition();
         return;
       }
-      transitionToSlide(0);
+      transitionToSlide(nextAfterConductor);
     }, TIMING.conductorHoldMs);
   }
 
   function transitionToSlide(targetIndex) {
     if (isTransitioning || targetIndex === activeSlide) return;
+    if (!enabledSlides.includes(targetIndex)) return;
     isTransitioning = true;
     if (cycleTimer) {
       clearTimeout(cycleTimer);
       cycleTimer = null;
+    }
+
+    if (targetIndex === 2 && slideRogue) {
+      hydrateRogueMedia();
     }
 
     const outgoingEl = getSlideEl(activeSlide);
@@ -172,24 +205,39 @@
 
       stage.setAttribute('data-active-slide', String(activeSlide));
 
-      slideStorm.classList.toggle('is-active', activeSlide === 0);
-      slideStorm.setAttribute('aria-hidden', activeSlide === 0 ? 'false' : 'true');
+      if (slideStorm) {
+        slideStorm.classList.toggle('is-active', activeSlide === 0);
+        slideStorm.setAttribute('aria-hidden', activeSlide === 0 ? 'false' : 'true');
+      }
 
-      slideConductor.classList.toggle('is-active', activeSlide === 1);
-      slideConductor.setAttribute('aria-hidden', activeSlide === 1 ? 'false' : 'true');
+      if (slideConductor) {
+        slideConductor.classList.toggle('is-active', activeSlide === 1);
+        slideConductor.setAttribute('aria-hidden', activeSlide === 1 ? 'false' : 'true');
+      }
+
+      if (slideRogue) {
+        slideRogue.classList.toggle('is-active', activeSlide === 2);
+        slideRogue.setAttribute('aria-hidden', activeSlide === 2 ? 'false' : 'true');
+      }
 
       clearTransitionZoom(outgoingEl);
       primeTransitionEnterZoom(incomingEl);
       updateSlideIndicators(activeSlide);
 
-      if (activeSlide === 1) {
+      if (activeSlide === 1 && slideConductor) {
         stopStormQuoteAnimation();
+        stopRogueSequence();
         resizeCanvas(true);
         reseedDynamicWalkers();
         triggerBatonGenesisCascade();
         ensureNeuralLoop();
+      } else if (activeSlide === 2 && slideRogue) {
+        stopStormQuoteAnimation();
+        resetRogueSequence();
+        resizeRogueCanvas();
       } else {
         stopStormQuoteAnimation();
+        stopRogueSequence();
       }
 
       // Phase 3: Incoming banner smoothly zooms out to steady scale(1) as curtain reveals, then stays still
@@ -201,6 +249,8 @@
         if (activeSlide === 0) {
           // Start full Storm & Qur'an quote animation cleanly from 0% right as Storm emerges!
           restartStormQuoteAnimation();
+        } else if (activeSlide === 2 && slideRogue) {
+          startRogueSequence();
         }
 
         setTimeout(() => {
@@ -531,6 +581,7 @@
   }
 
   function resizeCanvas(forceRebuild) {
+    if (!canvas || !ctx || !slideConductor) return;
     // Use unscaled clientWidth / clientHeight so CSS slow zoom-in/zoom-out never triggers jitter
     const newW = Math.round(stage.clientWidth);
     const newH = Math.round(stage.clientHeight);
@@ -551,7 +602,7 @@
 
   function drawNeuralFrame(timestamp) {
     rafId = null;
-    if (activeSlide !== 1 || !isBannerInView || document.hidden) {
+    if (!canvas || !ctx || !slideConductor || activeSlide !== 1 || !isBannerInView || document.hidden) {
       lastTimestamp = 0;
       return;
     }
@@ -1140,8 +1191,746 @@
     rafId = requestAnimationFrame(drawNeuralFrame);
   }
 
+  // ============================================================================
+  // 3. SLIDE 2: 6MM FAST CUT-TO-CUT, ZOOM-IN/OUT, MASKED TEXT SWEEPS & FUSE ENGINE
+  // ============================================================================
+  const rCtx = rogueCanvas ? rogueCanvas.getContext('2d') : null;
+  const rogueMontageStage = document.getElementById('rogue-montage-stage');
+  const rogueCameraRig = document.getElementById('rogue-camera-rig');
+  const rogueActs = slideRogue ? Array.from(slideRogue.querySelectorAll('.rogue-act')) : [];
+  const rogueCutFlash = document.getElementById('rogue-cut-flash');
+  const rogueKineticGroups = [
+    slideRogue ? Array.from(slideRogue.querySelectorAll('[data-kinetic-sweep="0"]')) : [],
+    slideRogue ? Array.from(slideRogue.querySelectorAll('[data-kinetic-sweep="1"]')) : []
+  ];
+
+  let rogueHydrated = false;
+  let rogueW = 0;
+  let rogueH = 0;
+  let rogueDpr = 1;
+  let rogueRafId = null;
+  let rogueLastTs = 0;
+  let rogueTime = 0;
+  let rogueCurrentAct = 0;
+  let rogueBeatBTriggered = false;
+  let rogueIgnitionBursted = false;
+  let rogueFinaleBursted = false;
+  let rogueCrossDetonated = false;
+  let rogueFinishQueued = false;
+  let rogueClimaxIdx = -1;
+  let rogueLastRunIdx = -1;
+  let rogueJoltToggle = false;
+  let rogueCamZoomToggle = false;
+  let rogueRunSplines = [];
+  let rogueCounterSpline = [];
+  let rogueSparks = [];
+  let rogueSmokes = [];
+  let rogueStreaks = [];
+
+  // Fast cut-to-cut choreography (~1.35s acts, 0.65s smash beat-B cuts, 0.26s strobe climax!)
+  const ROGUE_ACTS = [
+    { act: 1, start: 0.14, beatB: 0.80 },
+    { act: 2, start: 1.48, beatB: 2.22 },
+    { act: 3, start: 3.00, beatB: 3.76 },
+    { act: 4, start: 4.58, beatB: 5.34 },
+    { act: 5, start: 7.45, beatB: 8.05 }
+  ];
+
+  // Blistering 0.26s fast cut-to-cut climax strobe (6.15s -> 7.45s, 5 rapid smash cuts!)
+  const ROGUE_CLIMAX_STROBE = [
+    { t: 6.15, act: 1, beatB: true },
+    { t: 6.41, act: 2, beatB: false },
+    { t: 6.67, act: 3, beatB: true },
+    { t: 6.93, act: 4, beatB: false },
+    { t: 7.19, act: 4, beatB: true }
+  ];
+
+  // Two monumental left-to-right fast-moving blended & masked text sweeps across entire banner
+  const ROGUE_KINETIC_SWEEPS = [
+    { start: 1.35, end: 4.15 }, // Sweep 1: "PUTRAJAYA" racing left -> right out of banner
+    { start: 4.40, end: 7.25 }  // Sweep 2: "MASJID BESI" racing left -> right out of banner
+  ];
+
+  // Multi-angle fast-crossing fuse runs synchronized with fast cut-to-cut acts
+  const ROGUE_FUSE_RUNS = [
+    { start: 0.14, end: 1.48, pts: [[-0.02, 0.78], [0.32, 0.52], [0.68, 0.42], [1.03, 0.20]] },
+    { start: 1.48, end: 3.00, pts: [[1.03, 0.30], [0.66, 0.50], [0.32, 0.46], [-0.03, 0.68]] },
+    { start: 3.00, end: 4.58, pts: [[-0.02, 0.22], [0.34, 0.44], [0.68, 0.56], [1.03, 0.78]] },
+    { start: 4.58, end: 6.15, pts: [[1.03, 0.76], [0.66, 0.48], [0.30, 0.44], [-0.03, 0.24]] },
+    { start: 6.15, end: 7.45, pts: [[-0.02, 0.62], [0.34, 0.50], [0.68, 0.46], [1.03, 0.34]], dualCross: true },
+    { start: 7.45, end: 8.12, pts: [[-0.02, 0.46], [0.24, 0.50], [0.46, 0.48], [0.64, 0.50]], isFinale: true }
+  ];
+
+  const ROGUE_COUNTER_CROSS_PTS = [
+    [1.03, 0.26], [0.66, 0.44], [0.32, 0.54], [-0.03, 0.72]
+  ];
+
+  function hydrateRogueMedia() {
+    if (rogueHydrated || !slideRogue) return;
+    rogueHydrated = true;
+    const imgs = slideRogue.querySelectorAll('img[data-src]');
+    imgs.forEach((img) => {
+      const src = img.getAttribute('data-src');
+      if (src) {
+        img.setAttribute('src', src);
+        img.removeAttribute('data-src');
+      }
+    });
+  }
+
+  function catmullRom(p0, p1, p2, p3, t) {
+    const t2 = t * t;
+    const t3 = t2 * t;
+    return 0.5 * (
+      (2 * p1) +
+      (-p0 + p2) * t +
+      (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 +
+      (-p0 + 3 * p1 - 3 * p2 + p3) * t3
+    );
+  }
+
+  function compileSplineFromNormPts(normPts, w, h, samples) {
+    const ctrl = normPts.map(([nx, ny]) => ({ x: nx * w, y: ny * h }));
+    const raw = [];
+    const subSteps = 28;
+    for (let i = 0; i < ctrl.length - 1; i++) {
+      const p0 = ctrl[Math.max(0, i - 1)];
+      const p1 = ctrl[i];
+      const p2 = ctrl[i + 1];
+      const p3 = ctrl[Math.min(ctrl.length - 1, i + 2)];
+      for (let s = 0; s < subSteps; s++) {
+        const t = s / subSteps;
+        raw.push({
+          x: catmullRom(p0.x, p1.x, p2.x, p3.x, t),
+          y: catmullRom(p0.y, p1.y, p2.y, p3.y, t)
+        });
+      }
+    }
+    raw.push(ctrl[ctrl.length - 1]);
+
+    const cumLen = [0];
+    for (let i = 1; i < raw.length; i++) {
+      const d = Math.hypot(raw[i].x - raw[i - 1].x, raw[i].y - raw[i - 1].y);
+      cumLen.push(cumLen[i - 1] + d);
+    }
+    const totalLen = cumLen[cumLen.length - 1] || 1;
+    const uniform = [];
+    let j = 0;
+    for (let k = 0; k <= samples; k++) {
+      const target = (k / samples) * totalLen;
+      while (j < cumLen.length - 2 && cumLen[j + 1] < target) j++;
+      const segLen = Math.max(1e-4, cumLen[j + 1] - cumLen[j]);
+      const frac = (target - cumLen[j]) / segLen;
+      uniform.push({
+        x: raw[j].x + (raw[j + 1].x - raw[j].x) * frac,
+        y: raw[j].y + (raw[j + 1].y - raw[j].y) * frac
+      });
+    }
+    return uniform;
+  }
+
+  function buildRogueSplines(w, h) {
+    rogueRunSplines = ROGUE_FUSE_RUNS.map((run) => compileSplineFromNormPts(run.pts, w, h, 140));
+    rogueCounterSpline = compileSplineFromNormPts(ROGUE_COUNTER_CROSS_PTS, w, h, 140);
+  }
+
+  function resizeRogueCanvas() {
+    if (!rogueCanvas || !rCtx || !slideRogue) return;
+    const rect = stage.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    rogueDpr = Math.min(window.devicePixelRatio || 1, 2);
+    rogueW = Math.round(rect.width);
+    rogueH = Math.round(rect.height);
+    rogueCanvas.width = Math.round(rogueW * rogueDpr);
+    rogueCanvas.height = Math.round(rogueH * rogueDpr);
+    rCtx.setTransform(rogueDpr, 0, 0, rogueDpr, 0, 0);
+    buildRogueSplines(rogueW, rogueH);
+  }
+
+  function triggerRogueJolt() {
+    if (!rogueMontageStage) return;
+    rogueJoltToggle = !rogueJoltToggle;
+    const cls = rogueJoltToggle ? 'is-jolt-a' : 'is-jolt-b';
+    rogueMontageStage.classList.remove('is-jolt-a', 'is-jolt-b');
+    void rogueMontageStage.offsetWidth;
+    rogueMontageStage.classList.add(cls);
+    setTimeout(() => {
+      rogueMontageStage.classList.remove('is-jolt-a', 'is-jolt-b');
+    }, 95);
+  }
+
+  function spawnRogueSpeedStreaks(count, dirSign, anchorY) {
+    if (rogueW <= 0) return;
+    const n = count || 3;
+    const sign = dirSign === -1 ? -1 : 1;
+    for (let i = 0; i < n; i++) {
+      const y = anchorY !== undefined
+        ? anchorY + (Math.random() - 0.5) * rogueH * 0.42
+        : rogueH * (0.14 + Math.random() * 0.72);
+      const len = rogueW * (0.28 + Math.random() * 0.30);
+      rogueStreaks.push({
+        x: sign === 1 ? -len * (0.5 + i * 0.35) : rogueW + len * (0.2 + i * 0.35),
+        y: Math.max(12, Math.min(rogueH - 12, y)),
+        vx: sign * rogueW * (4.8 + Math.random() * 2.0),
+        len: len,
+        width: 1.4 + Math.random() * 1.8,
+        life: 0,
+        maxLife: 0.22 + Math.random() * 0.08
+      });
+    }
+  }
+
+  function triggerRogueCutFlash(withJolt, dirSign) {
+    if (rogueCutFlash) {
+      rogueCutFlash.classList.add('is-flashing');
+      setTimeout(() => {
+        rogueCutFlash.classList.remove('is-flashing');
+      }, 60);
+    }
+    if (withJolt !== false) {
+      triggerRogueJolt();
+    }
+    spawnRogueSpeedStreaks(3, dirSign || 1);
+  }
+
+  function spawnRogueSparks(x, y, count, boost, dirAngle) {
+    const maxCap = prefersReducedMotion ? 110 : 480;
+    for (let i = 0; i < count; i++) {
+      if (rogueSparks.length >= maxCap) break;
+      const isWildScatter = Math.random() < 0.28 || dirAngle === undefined;
+      const spread = isWildScatter
+        ? Math.random() * Math.PI * 2
+        : dirAngle + (Math.random() - 0.5) * 1.55;
+      const spd = (240 + Math.random() * 480) * boost;
+      rogueSparks.push({
+        x: x + (Math.random() - 0.5) * 5,
+        y: y + (Math.random() - 0.5) * 5,
+        vx: Math.cos(spread) * spd,
+        vy: Math.sin(spread) * spd - (35 + Math.random() * 95) * boost,
+        life: 0,
+        maxLife: 0.24 + Math.random() * 0.44,
+        size: 1.3 + Math.random() * 2.4,
+        tier: Math.random()
+      });
+    }
+  }
+
+  function spawnRogueSmoke(x, y, dirAngle) {
+    if (rogueSmokes.length > 38 || prefersReducedMotion) return;
+    const back = dirAngle !== undefined ? dirAngle + Math.PI : Math.PI;
+    rogueSmokes.push({
+      x: x + (Math.random() - 0.5) * 6,
+      y: y + (Math.random() - 0.5) * 4,
+      vx: Math.cos(back) * (42 + Math.random() * 45),
+      vy: Math.sin(back) * 28 - (24 + Math.random() * 28),
+      r: 7 + Math.random() * 9,
+      life: 0,
+      maxLife: 0.65 + Math.random() * 0.55
+    });
+  }
+
+  function triggerRogueCameraZoom(mode) {
+    if (!rogueCameraRig) return;
+    rogueCameraRig.classList.remove('is-cam-push', 'is-cam-pull', 'is-cam-finale');
+    void rogueCameraRig.offsetWidth;
+    if (mode === 'finale') {
+      rogueCameraRig.classList.add('is-cam-finale');
+    } else {
+      rogueCamZoomToggle = !rogueCamZoomToggle;
+      rogueCameraRig.classList.add(rogueCamZoomToggle ? 'is-cam-push' : 'is-cam-pull');
+    }
+  }
+
+  function updateRogueKineticSweeps(nowSec) {
+    if (!rogueW) return;
+    for (let i = 0; i < ROGUE_KINETIC_SWEEPS.length; i++) {
+      const group = rogueKineticGroups[i];
+      if (!group || !group.length) continue;
+      const sw = ROGUE_KINETIC_SWEEPS[i];
+      if (nowSec < sw.start || nowSec > sw.end) {
+        for (let g = 0; g < group.length; g++) {
+          const el = group[g];
+          if (el.style.opacity !== '0') {
+            el.style.opacity = '0';
+            el.style.transform = 'translate3d(-120%, -50%, 0) scale(0.95)';
+          }
+        }
+        continue;
+      }
+      const p = (nowSec - sw.start) / (sw.end - sw.start);
+      // Dynamic whip-cruise-exit curve: fast rocket in from left, crisp readable glide across center, fast shoot out right!
+      const centered = p * 2 - 1; // -1 .. +1
+      const eased = 0.5 + 0.5 * (0.62 * centered + 0.38 * centered * centered * centered);
+      const elW = group[0].offsetWidth || rogueW * 0.78;
+      const startX = -elW - rogueW * 0.08;
+      const endX = rogueW * 1.08;
+      const x = startX + (endX - startX) * eased;
+      const sc = 0.94 + p * 0.14;
+      const alpha = Math.min(1, p * 6.5, (1 - p) * 6.5) * 0.96;
+      const opStr = alpha.toFixed(3);
+      const tfStr = `translate3d(${x.toFixed(1)}px, -50%, 0) scale(${sc.toFixed(3)})`;
+      for (let g = 0; g < group.length; g++) {
+        group[g].style.opacity = opStr;
+        group[g].style.transform = tfStr;
+      }
+    }
+  }
+
+  function setRogueAct(actNum, forceBeatB, camMode) {
+    rogueCurrentAct = actNum;
+    rogueBeatBTriggered = Boolean(forceBeatB);
+    rogueActs.forEach((el) => {
+      const n = Number(el.getAttribute('data-act'));
+      el.classList.toggle('is-act-active', n === actNum);
+      el.classList.toggle('is-beat-b', n === actNum && Boolean(forceBeatB));
+    });
+    if (actNum > 0) {
+      triggerRogueCameraZoom(camMode || (actNum === 5 ? 'finale' : 'alternate'));
+    }
+  }
+
+  function resetRogueSequence() {
+    rogueTime = 0;
+    rogueLastTs = 0;
+    rogueCurrentAct = 0;
+    rogueBeatBTriggered = false;
+    rogueIgnitionBursted = false;
+    rogueFinaleBursted = false;
+    rogueCrossDetonated = false;
+    rogueFinishQueued = false;
+    rogueClimaxIdx = -1;
+    rogueLastRunIdx = -1;
+    rogueCamZoomToggle = false;
+    rogueSparks = [];
+    rogueSmokes = [];
+    rogueStreaks = [];
+    setRogueAct(0, false);
+    if (rogueCameraRig) {
+      rogueCameraRig.classList.remove('is-cam-push', 'is-cam-pull', 'is-cam-finale');
+    }
+    rogueKineticGroups.forEach((group) => {
+      group.forEach((el) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translate3d(-120%, -50%, 0) scale(0.95)';
+      });
+    });
+    if (rCtx && rogueW > 0 && rogueH > 0) {
+      rCtx.clearRect(0, 0, rogueW, rogueH);
+    }
+  }
+
+  function stopRogueSequence() {
+    if (rogueRafId !== null) {
+      cancelAnimationFrame(rogueRafId);
+      rogueRafId = null;
+    }
+  }
+
+  function startRogueSequence() {
+    if (!slideRogue || !rogueCanvas || !rCtx) return;
+    hydrateRogueMedia();
+    resizeRogueCanvas();
+    resetRogueSequence();
+    ensureRogueLoop();
+  }
+
+  function ensureRogueLoop() {
+    if (rogueRafId === null && activeSlide === 2 && slideRogue && isBannerInView && !document.hidden) {
+      rogueLastTs = 0;
+      rogueRafId = requestAnimationFrame(drawRogueFuseFrame);
+    }
+  }
+
+  function sampleSplineAt(spline, prog) {
+    if (!spline || !spline.length) return { x: 0, y: 0, idx: 0, angle: 0 };
+    const clamped = Math.max(0, Math.min(1, prog));
+    const exact = clamped * (spline.length - 1);
+    const idx = Math.min(spline.length - 2, Math.floor(exact));
+    const f = exact - idx;
+    const pA = spline[idx];
+    const pB = spline[idx + 1];
+    return {
+      x: pA.x + (pB.x - pA.x) * f,
+      y: pA.y + (pB.y - pA.y) * f,
+      idx: idx,
+      angle: Math.atan2(pB.y - pA.y, pB.x - pA.x)
+    };
+  }
+
+  function drawSingleBurningFuse(spline, prog, isBurst, fadeAlpha) {
+    if (!spline || spline.length < 2 || fadeAlpha <= 0.01) return null;
+    const tip = sampleSplineAt(spline, prog);
+
+    // 1. Sleek unburned taut braided cord ahead of blazing spark tip
+    if (prog < 0.992) {
+      rCtx.save();
+      rCtx.globalAlpha = fadeAlpha;
+      rCtx.beginPath();
+      rCtx.moveTo(tip.x, tip.y);
+      for (let i = tip.idx + 1; i < spline.length; i++) {
+        rCtx.lineTo(spline[i].x, spline[i].y);
+      }
+      rCtx.strokeStyle = 'rgba(0, 4, 10, 0.85)';
+      rCtx.lineWidth = 5.4;
+      rCtx.lineCap = 'round';
+      rCtx.stroke();
+
+      rCtx.strokeStyle = 'rgba(202, 162, 78, 0.78)';
+      rCtx.lineWidth = 2.4;
+      rCtx.stroke();
+
+      rCtx.setLineDash([4, 4]);
+      rCtx.strokeStyle = 'rgba(254, 240, 178, 0.62)';
+      rCtx.lineWidth = 1.1;
+      rCtx.stroke();
+      rCtx.restore();
+    }
+
+    // 2. Blazing molten incandescent wake stretching fast behind the racing tip
+    if (prog > 0.008) {
+      const wakeSamples = 34;
+      const startIdx = Math.max(0, tip.idx - wakeSamples);
+      rCtx.save();
+      rCtx.globalCompositeOperation = 'lighter';
+      rCtx.globalAlpha = fadeAlpha;
+      const wakeGrad = rCtx.createLinearGradient(
+        spline[startIdx].x, spline[startIdx].y, tip.x, tip.y
+      );
+      wakeGrad.addColorStop(0, 'rgba(220, 38, 38, 0)');
+      wakeGrad.addColorStop(0.35, 'rgba(234, 88, 12, 0.62)');
+      wakeGrad.addColorStop(0.76, 'rgba(251, 191, 36, 0.92)');
+      wakeGrad.addColorStop(1, 'rgba(255, 254, 244, 1)');
+      rCtx.beginPath();
+      rCtx.moveTo(spline[startIdx].x, spline[startIdx].y);
+      for (let i = startIdx + 1; i <= tip.idx; i++) {
+        rCtx.lineTo(spline[i].x, spline[i].y);
+      }
+      rCtx.lineTo(tip.x, tip.y);
+      rCtx.strokeStyle = wakeGrad;
+      rCtx.lineWidth = 5.2;
+      rCtx.lineCap = 'round';
+      rCtx.stroke();
+
+      // Inner white-hot plasma core along final 10 samples
+      const hotStart = Math.max(0, tip.idx - 10);
+      rCtx.beginPath();
+      rCtx.moveTo(spline[hotStart].x, spline[hotStart].y);
+      for (let i = hotStart + 1; i <= tip.idx; i++) {
+        rCtx.lineTo(spline[i].x, spline[i].y);
+      }
+      rCtx.lineTo(tip.x, tip.y);
+      rCtx.strokeStyle = 'rgba(255, 255, 248, 0.92)';
+      rCtx.lineWidth = 2.0;
+      rCtx.stroke();
+      rCtx.restore();
+    }
+
+    // 3. Roaring incandescent spark head + wide cinema anamorphic star flare
+    const flicker = 0.86 + Math.sin(rogueTime * 96) * 0.12 + Math.random() * 0.18;
+    const outerR = (isBurst ? 92 : 56) * flicker;
+    rCtx.save();
+    rCtx.globalCompositeOperation = 'lighter';
+    rCtx.globalAlpha = fadeAlpha;
+    const glow = rCtx.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, outerR);
+    glow.addColorStop(0, 'rgba(255, 255, 250, 1)');
+    glow.addColorStop(0.16, 'rgba(254, 240, 138, 0.96)');
+    glow.addColorStop(0.42, 'rgba(249, 115, 22, 0.56)');
+    glow.addColorStop(0.74, 'rgba(220, 38, 38, 0.20)');
+    glow.addColorStop(1, 'rgba(220, 38, 38, 0)');
+    rCtx.beginPath();
+    rCtx.arc(tip.x, tip.y, outerR, 0, Math.PI * 2);
+    rCtx.fillStyle = glow;
+    rCtx.fill();
+
+    // Razor-wide horizontal anamorphic lens flare
+    const flareW = (isBurst ? 145 : 92) * flicker;
+    const hGrad = rCtx.createLinearGradient(tip.x - flareW, tip.y, tip.x + flareW, tip.y);
+    hGrad.addColorStop(0, 'rgba(254, 243, 199, 0)');
+    hGrad.addColorStop(0.5, 'rgba(255, 255, 246, 0.98)');
+    hGrad.addColorStop(1, 'rgba(254, 243, 199, 0)');
+    rCtx.strokeStyle = hGrad;
+    rCtx.lineWidth = isBurst ? 3.2 : 2.3;
+    rCtx.beginPath();
+    rCtx.moveTo(tip.x - flareW, tip.y);
+    rCtx.lineTo(tip.x + flareW, tip.y);
+    rCtx.stroke();
+
+    // Subtle crisp cross-glint aligned perpendicular/diagonal to fuse velocity
+    const glintLen = (isBurst ? 44 : 26) * flicker;
+    const gA = tip.angle + Math.PI * 0.35;
+    const gx = Math.cos(gA) * glintLen;
+    const gy = Math.sin(gA) * glintLen;
+    const cGrad = rCtx.createLinearGradient(tip.x - gx, tip.y - gy, tip.x + gx, tip.y + gy);
+    cGrad.addColorStop(0, 'rgba(254, 243, 199, 0)');
+    cGrad.addColorStop(0.5, 'rgba(255, 250, 224, 0.78)');
+    cGrad.addColorStop(1, 'rgba(254, 243, 199, 0)');
+    rCtx.strokeStyle = cGrad;
+    rCtx.lineWidth = 1.6;
+    rCtx.beginPath();
+    rCtx.moveTo(tip.x - gx, tip.y - gy);
+    rCtx.lineTo(tip.x + gx, tip.y + gy);
+    rCtx.stroke();
+
+    rCtx.beginPath();
+    rCtx.arc(tip.x, tip.y, (isBurst ? 6.2 : 4.8) * flicker, 0, Math.PI * 2);
+    rCtx.fillStyle = '#ffffff';
+    rCtx.fill();
+    rCtx.restore();
+
+    return tip;
+  }
+
+  function drawRogueFuseFrame(ts) {
+    if (activeSlide !== 2 || !isBannerInView || document.hidden || !rCtx) {
+      rogueRafId = null;
+      return;
+    }
+    if (!rogueLastTs) rogueLastTs = ts;
+    const dt = Math.min(0.05, Math.max(0.001, (ts - rogueLastTs) / 1000));
+    rogueLastTs = ts;
+    rogueTime += dt;
+
+    if (rogueW <= 0 || rogueH <= 0 || !rogueRunSplines.length) {
+      resizeRogueCanvas();
+    }
+
+    // Determine active fast-crossing fuse run
+    let activeRunIdx = -1;
+    let runProg = 0;
+    for (let i = 0; i < ROGUE_FUSE_RUNS.length; i++) {
+      const r = ROGUE_FUSE_RUNS[i];
+      if (rogueTime >= r.start && rogueTime <= r.end) {
+        activeRunIdx = i;
+        const lin = Math.max(0, Math.min(1, (rogueTime - r.start) / (r.end - r.start)));
+        // Whip-acceleration easing: rockets off the mark and slices fast across the middle!
+        runProg = Math.min(1, lin * 0.78 + Math.pow(lin, 1.35) * 0.22);
+        break;
+      }
+    }
+
+    const activeRun = activeRunIdx >= 0 ? ROGUE_FUSE_RUNS[activeRunIdx] : null;
+    const activeSpline = activeRunIdx >= 0 ? rogueRunSplines[activeRunIdx] : null;
+    const activeTip = activeSpline ? sampleSplineAt(activeSpline, runProg) : null;
+    const dirSign = activeTip ? (Math.cos(activeTip.angle) >= 0 ? 1 : -1) : 1;
+
+    // 1. Match-Strike Ignition burst on sequence entry
+    if (!rogueIgnitionBursted && rogueTime >= 0.12) {
+      rogueIgnitionBursted = true;
+      const p0 = rogueRunSplines[0] && rogueRunSplines[0][0];
+      if (p0) spawnRogueSparks(p0.x + 28, p0.y, 95, 1.55);
+      triggerRogueCutFlash(true, 1);
+    }
+
+    // Fresh high-speed directional burst each time a new Act fuse run whips in!
+    if (activeRunIdx >= 0 && activeRunIdx !== rogueLastRunIdx) {
+      rogueLastRunIdx = activeRunIdx;
+      if (activeTip) {
+        spawnRogueSparks(activeTip.x, activeTip.y, 46, 1.35, activeTip.angle + Math.PI);
+        spawnRogueSpeedStreaks(4, dirSign, activeTip.y);
+      }
+    }
+
+    // 2. Rapid-Fire Cut-to-Cut Climax Strobe (6.15s -> 7.45s) OR Fast 5-Act Choreography
+    if (rogueTime >= 6.15 && rogueTime < 7.45) {
+      for (let c = ROGUE_CLIMAX_STROBE.length - 1; c >= 0; c--) {
+        if (rogueTime >= ROGUE_CLIMAX_STROBE[c].t) {
+          if (rogueClimaxIdx !== c) {
+            rogueClimaxIdx = c;
+            const st = ROGUE_CLIMAX_STROBE[c];
+            setRogueAct(st.act, st.beatB, 'alternate');
+            triggerRogueCutFlash(true, c % 2 === 0 ? 1 : -1);
+            if (activeTip) {
+              spawnRogueSparks(activeTip.x, activeTip.y, 52, 1.45, activeTip.angle + Math.PI);
+            }
+          }
+          break;
+        }
+      }
+      // Mid-air X-Cross collision burst when main & counter fuses intersect dead-center!
+      if (!rogueCrossDetonated && runProg >= 0.48) {
+        rogueCrossDetonated = true;
+        spawnRogueSparks(rogueW * 0.50, rogueH * 0.49, 115, 1.68);
+        triggerRogueCutFlash(true, 1);
+        spawnRogueSpeedStreaks(5, 1, rogueH * 0.49);
+        spawnRogueSpeedStreaks(4, -1, rogueH * 0.49);
+      }
+    } else {
+      for (let i = ROGUE_ACTS.length - 1; i >= 0; i--) {
+        const spec = ROGUE_ACTS[i];
+        if (rogueTime >= spec.start) {
+          if (rogueCurrentAct !== spec.act) {
+            setRogueAct(spec.act, false, spec.act === 5 ? 'finale' : 'alternate');
+            triggerRogueCutFlash(true, dirSign);
+            if (activeTip) {
+              spawnRogueSparks(activeTip.x, activeTip.y, 56, 1.42, activeTip.angle + Math.PI);
+            }
+          }
+          if (!rogueBeatBTriggered && rogueTime >= spec.beatB) {
+            rogueBeatBTriggered = true;
+            const actEl = rogueActs.find((el) => Number(el.getAttribute('data-act')) === spec.act);
+            if (actEl) actEl.classList.add('is-beat-b');
+            triggerRogueCameraZoom(spec.act === 5 ? 'finale' : 'alternate');
+            triggerRogueCutFlash(true, dirSign);
+            if (activeTip) {
+              spawnRogueSparks(activeTip.x, activeTip.y, 46, 1.30, activeTip.angle + Math.PI);
+            }
+          }
+          break;
+        }
+      }
+    }
+
+    // 2b. Sync monumental left-to-right blended & full-banner masked kinetic display sweeps
+    updateRogueKineticSweeps(rogueTime);
+
+    // 3. Roaring framerate-independent conical pyrotechnic spark jet-spray!
+    const frameScale = Math.max(1, Math.min(3, Math.round(dt * 60)));
+    if (activeTip && activeRun) {
+      const perFrame = prefersReducedMotion ? 4 : 13;
+      spawnRogueSparks(activeTip.x, activeTip.y, perFrame * frameScale, 1.15, activeTip.angle + Math.PI);
+      if (Math.random() < 0.72) {
+        spawnRogueSmoke(activeTip.x, activeTip.y, activeTip.angle);
+      }
+      if (activeRun.dualCross && rogueCounterSpline.length) {
+        const cTip = sampleSplineAt(rogueCounterSpline, runProg);
+        spawnRogueSparks(cTip.x, cTip.y, Math.round(perFrame * 0.75) * frameScale, 1.15, cTip.angle + Math.PI);
+      }
+    }
+
+    // 4. Explosive Hero Finale Detonation when Act 5 fuse reaches center-right convergence (8.12s)
+    if (!rogueFinaleBursted && rogueTime >= 8.12) {
+      rogueFinaleBursted = true;
+      const finSpline = rogueRunSplines[rogueRunSplines.length - 1];
+      const finEnd = finSpline ? finSpline[finSpline.length - 1] : { x: rogueW * 0.64, y: rogueH * 0.50 };
+      spawnRogueSparks(finEnd.x, finEnd.y, 140, 1.85);
+      triggerRogueCutFlash(true, 1);
+      spawnRogueSpeedStreaks(6, 1, finEnd.y);
+      spawnRogueSpeedStreaks(4, -1, finEnd.y);
+    }
+
+    // 5. Transition smoothly to next enabled banner (or cleanly replay if Putrajaya is the only active banner)
+    if (!rogueFinishQueued && rogueTime >= TIMING.rogueSequenceSec && !isTransitioning) {
+      rogueFinishQueued = true;
+      const nextAfterRogue = getNextSlide(2);
+      if (nextAfterRogue !== null) {
+        transitionToSlide(nextAfterRogue);
+      } else {
+        setTimeout(() => {
+          if (activeSlide === 2 && slideRogue && !document.hidden) {
+            startRogueSequence();
+          }
+        }, 450);
+      }
+    }
+
+    // 6. Render Canvas: Speed Streaks -> Smoke -> Fast-Cross Burning Fuse(s) -> Ballistic Jet Sparks
+    rCtx.clearRect(0, 0, rogueW, rogueH);
+
+    // 6a. High-speed directional anamorphic light-streaks slicing across cuts
+    rCtx.save();
+    rCtx.globalCompositeOperation = 'lighter';
+    for (let i = rogueStreaks.length - 1; i >= 0; i--) {
+      const st = rogueStreaks[i];
+      st.life += dt;
+      if (st.life >= st.maxLife) {
+        rogueStreaks.splice(i, 1);
+        continue;
+      }
+      st.x += st.vx * dt;
+      const a = Math.sin((st.life / st.maxLife) * Math.PI) * 0.68;
+      const lg = rCtx.createLinearGradient(st.x, st.y, st.x + st.len, st.y);
+      lg.addColorStop(0, 'rgba(251, 191, 36, 0)');
+      lg.addColorStop(0.52, `rgba(255, 250, 224, ${a.toFixed(3)})`);
+      lg.addColorStop(1, 'rgba(234, 88, 12, 0)');
+      rCtx.strokeStyle = lg;
+      rCtx.lineWidth = st.width;
+      rCtx.beginPath();
+      rCtx.moveTo(st.x, st.y);
+      rCtx.lineTo(st.x + st.len, st.y);
+      rCtx.stroke();
+    }
+    rCtx.restore();
+
+    // 6b. Fast-drifting smoke wisps behind the scorching tip
+    for (let i = rogueSmokes.length - 1; i >= 0; i--) {
+      const sm = rogueSmokes[i];
+      sm.life += dt;
+      if (sm.life >= sm.maxLife) {
+        rogueSmokes.splice(i, 1);
+        continue;
+      }
+      sm.x += sm.vx * dt;
+      sm.y += sm.vy * dt;
+      sm.r += 22 * dt;
+      const p = sm.life / sm.maxLife;
+      const a = Math.sin(p * Math.PI) * 0.16;
+      const sg = rCtx.createRadialGradient(sm.x, sm.y, 0, sm.x, sm.y, sm.r);
+      sg.addColorStop(0, `rgba(148, 163, 184, ${a.toFixed(3)})`);
+      sg.addColorStop(1, 'rgba(15, 23, 42, 0)');
+      rCtx.beginPath();
+      rCtx.arc(sm.x, sm.y, sm.r, 0, Math.PI * 2);
+      rCtx.fillStyle = sg;
+      rCtx.fill();
+    }
+
+    // 6c. Draw Active Fast-Crossing Burning Fuse (plus counter-fuse X-cross during climax strobe!)
+    if (activeSpline && activeRun) {
+      const isHotBurst = runProg < 0.08 || runProg > 0.92 || Boolean(activeRun.dualCross) || Boolean(activeRun.isFinale);
+      drawSingleBurningFuse(activeSpline, runProg, isHotBurst, 1.0);
+      if (activeRun.dualCross && rogueCounterSpline.length) {
+        drawSingleBurningFuse(rogueCounterSpline, runProg, true, 0.95);
+      }
+    } else if (rogueTime > 8.12 && rogueTime < 8.48) {
+      // Brief afterglow flash right at the detonation point before fading out cleanly
+      const finSpline = rogueRunSplines[rogueRunSplines.length - 1];
+      const fade = Math.max(0, 1 - (rogueTime - 8.12) / 0.36);
+      if (finSpline) drawSingleBurningFuse(finSpline, 1.0, true, fade);
+    }
+
+    // 6d. High-velocity ballistic molten sparks with razor-sharp velocity-vector streaks!
+    rCtx.save();
+    rCtx.globalCompositeOperation = 'lighter';
+    for (let i = rogueSparks.length - 1; i >= 0; i--) {
+      const sp = rogueSparks[i];
+      sp.life += dt;
+      if (sp.life >= sp.maxLife) {
+        rogueSparks.splice(i, 1);
+        continue;
+      }
+      sp.vx *= Math.pow(0.968, dt * 60);
+      sp.vy += 340 * dt;
+      sp.x += sp.vx * dt;
+      sp.y += sp.vy * dt;
+
+      // Velocity-vector motion blur tail (~38ms shutter exposure so streaks ALWAYS look blazingly fast!)
+      const tailX = sp.x - sp.vx * 0.038;
+      const tailY = sp.y - sp.vy * 0.038;
+      const t = sp.life / sp.maxLife;
+      const alpha = Math.min(1, (1 - t) * 1.15);
+
+      rCtx.beginPath();
+      rCtx.moveTo(tailX, tailY);
+      rCtx.lineTo(sp.x, sp.y);
+      if (sp.tier > 0.62) {
+        rCtx.strokeStyle = `rgba(255, 253, 230, ${alpha.toFixed(3)})`;
+      } else if (sp.tier > 0.34) {
+        rCtx.strokeStyle = `rgba(253, 224, 71, ${alpha.toFixed(3)})`;
+      } else if (sp.tier > 0.14) {
+        rCtx.strokeStyle = `rgba(249, 115, 22, ${alpha.toFixed(3)})`;
+      } else {
+        rCtx.strokeStyle = `rgba(239, 68, 68, ${(alpha * 0.88).toFixed(3)})`;
+      }
+      rCtx.lineWidth = Math.max(1.0, sp.size * (1 - t * 0.40));
+      rCtx.lineCap = 'round';
+      rCtx.stroke();
+    }
+    rCtx.restore();
+
+    rogueRafId = requestAnimationFrame(drawRogueFuseFrame);
+  }
+
   function ensureNeuralLoop() {
-    if (rafId === null && activeSlide === 1 && isBannerInView && !document.hidden) {
+    if (rafId === null && canvas && ctx && slideConductor && activeSlide === 1 && isBannerInView && !document.hidden) {
       lastTimestamp = 0;
       rafId = requestAnimationFrame(drawNeuralFrame);
     }
@@ -1151,8 +1940,9 @@
     const observer = new IntersectionObserver(
       (entries) => {
         isBannerInView = entries[0].isIntersecting;
-        if (isBannerInView && activeSlide === 1) {
-          ensureNeuralLoop();
+        if (isBannerInView) {
+          if (activeSlide === 1) ensureNeuralLoop();
+          if (activeSlide === 2) ensureRogueLoop();
         }
       },
       { threshold: 0.02 }
@@ -1161,8 +1951,9 @@
   }
 
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && activeSlide === 1 && isBannerInView) {
-      ensureNeuralLoop();
+    if (!document.hidden && isBannerInView) {
+      if (activeSlide === 1) ensureNeuralLoop();
+      if (activeSlide === 2) ensureRogueLoop();
     }
   });
 
@@ -1173,19 +1964,26 @@
       if (resizeTimer) clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         resizeCanvas(true);
+        resizeRogueCanvas();
       }, 140);
     },
     { passive: true }
   );
 
-  // Initialize cleanly based on initial active slide (default Slide 1 = Orchestra first, then Storm)
+  // Initialize cleanly based on initial CMS-enabled active slide
   resizeCanvas(true);
+  resizeRogueCanvas();
   updateSlideIndicators(activeSlide);
-  if (activeSlide === 1) {
+  if (activeSlide === 1 && slideConductor) {
     stopStormQuoteAnimation();
+    stopRogueSequence();
     triggerBatonGenesisCascade();
     ensureNeuralLoop();
-  } else {
+  } else if (activeSlide === 2 && slideRogue) {
+    stopStormQuoteAnimation();
+    startRogueSequence();
+  } else if (activeSlide === 0 && slideStorm) {
+    stopRogueSequence();
     restartStormQuoteAnimation();
   }
   scheduleNextTransition();

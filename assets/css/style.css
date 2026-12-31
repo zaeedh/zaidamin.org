@@ -924,6 +924,422 @@ a {
   }
 }
 
+/* ==========================================================================
+   SLIDE 2: PUTRAJAYA CHRONICLE (6MM CINE-FILM • FAST CUT-TO-CUT • KINETIC MASK)
+   Living Burning Fuse • Smooth Zoom In/Out • 6mm Analog Coloring • Masked Sweeps
+   ========================================================================== */
+
+.banner-slide-rogue {
+  background: radial-gradient(ellipse at 35% 50%, #0b181c 0%, #050c11 62%, #020508 100%);
+  overflow: hidden;
+}
+
+.rogue-montage-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #020508;
+  will-change: transform;
+  transition: transform 0.06s cubic-bezier(0.2, 0.85, 0.2, 1);
+}
+
+/* Crisp kinetic camera impact jolt on fast cut-to-cut splices */
+.rogue-montage-stage.is-jolt-a {
+  transform: translate3d(-5px, 2px, 0) scale(1.018);
+}
+
+.rogue-montage-stage.is-jolt-b {
+  transform: translate3d(5px, -2px, 0) scale(1.022);
+}
+
+/* Smooth continuous dramatic camera push-in / pull-out rig (decoupled from jolts) */
+.rogue-camera-rig {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.03);
+  transform-origin: 50% 48%;
+  will-change: transform;
+}
+
+.rogue-camera-rig.is-cam-push {
+  animation: rogueCamZoomIn 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.rogue-camera-rig.is-cam-pull {
+  animation: rogueCamZoomOut 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.rogue-camera-rig.is-cam-finale {
+  animation: rogueCamFinaleDrift 2.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes rogueCamZoomIn {
+  0%   { transform: scale(1.00); }
+  100% { transform: scale(1.16); }
+}
+
+@keyframes rogueCamZoomOut {
+  0%   { transform: scale(1.18); }
+  100% { transform: scale(1.00); }
+}
+
+@keyframes rogueCamFinaleDrift {
+  0%   { transform: scale(1.15); }
+  100% { transform: scale(1.00); }
+}
+
+.rogue-act {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: 2.5px;
+  background: #020508;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.08s linear;
+}
+
+.rogue-act.is-act-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+/* Golden Ratio & Rogue Nation Multi-Box Grid Choreographies */
+.rogue-act-1 {
+  grid-template-columns: 38.2fr 61.8fr;
+}
+
+.rogue-act-2 {
+  grid-template-columns: 27fr 46fr 27fr;
+}
+
+.rogue-act-3 {
+  grid-template-columns: 44fr 56fr;
+}
+
+.rogue-act-4 {
+  grid-template-columns: 61.8fr 38.2fr;
+}
+
+.rogue-act-5 {
+  grid-template-columns: 1fr;
+}
+
+.rogue-stack-left,
+.rogue-stack-right {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 2.5px;
+  min-height: 0;
+  height: 100%;
+}
+
+.rogue-panel {
+  position: relative;
+  overflow: hidden;
+  background: #03070b;
+  min-width: 0;
+  min-height: 0;
+  box-shadow: inset 0 0 0 1px rgba(236, 179, 84, 0.20);
+}
+
+/* Blistering fast cut-to-cut alternating whip-wipes per panel */
+.rogue-act .rogue-panel {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.16s cubic-bezier(0.1, 0.96, 0.18, 1);
+}
+
+.rogue-act .rogue-panel:nth-child(2) {
+  clip-path: inset(100% 0 0 0);
+  transition-delay: 0.02s;
+}
+
+.rogue-act .rogue-panel:nth-child(3) {
+  clip-path: inset(0 0 0 100%);
+  transition-delay: 0.04s;
+}
+
+.rogue-act.is-act-active .rogue-panel {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Authentic 6mm / Vintage Small-Gauge Cine-Film Photochemical Color Stock */
+.rogue-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border: none !important;
+  outline: none !important;
+  filter: contrast(1.34) saturate(1.18) sepia(0.28) hue-rotate(-10deg) brightness(0.84);
+  transform: scale(1.06);
+  transition: opacity 0.07s linear;
+  will-change: transform, opacity;
+}
+
+/* Smooth opposing parallax panel zooms (odd panels zoom in, even panels zoom out) */
+.rogue-act.is-act-active .rogue-panel:nth-child(odd) .rogue-media.rogue-img-a {
+  animation: roguePanelZoomIn 1.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.rogue-act.is-act-active .rogue-panel:nth-child(even) .rogue-media.rogue-img-a {
+  animation: roguePanelZoomOut 1.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.rogue-media.rogue-img-b {
+  opacity: 0;
+  z-index: 2;
+  transform: scale(1.18);
+}
+
+/* Fast smash-cut beat-B swap with counter-zoom push/pull */
+.rogue-act.is-act-active.is-beat-b .rogue-media.rogue-img-b {
+  opacity: 1;
+  animation: roguePanelZoomOut 1.5s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.rogue-act.is-act-active.is-beat-b .rogue-panel:nth-child(even) .rogue-media.rogue-img-b {
+  animation: roguePanelZoomIn 1.5s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes roguePanelZoomIn {
+  0%   { transform: scale(1.02); }
+  100% { transform: scale(1.16); }
+}
+
+@keyframes roguePanelZoomOut {
+  0%   { transform: scale(1.18); }
+  100% { transform: scale(1.02); }
+}
+
+.rogue-media.rogue-is-motion {
+  filter: contrast(1.36) saturate(1.22) sepia(0.26) hue-rotate(-10deg) brightness(0.88);
+}
+
+/* 6mm Photochemical Tungsten-Amber & Deep Emerald-Teal Grade + Optical Lens Vignette */
+.rogue-cinema-grade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 84% 82% at 48% 48%, rgba(255, 206, 128, 0.14) 0%, rgba(16, 62, 68, 0.18) 54%, rgba(2, 9, 12, 0.88) 100%),
+    linear-gradient(115deg, rgba(245, 158, 11, 0.13) 0%, rgba(13, 59, 64, 0.12) 48%, rgba(1, 7, 11, 0.78) 100%),
+    linear-gradient(180deg, rgba(3, 8, 10, 0.52) 0%, rgba(3, 8, 10, 0) 20%, rgba(3, 8, 10, 0.06) 66%, rgba(2, 6, 9, 0.88) 100%);
+  animation: rogueFilmFlicker 0.24s steps(2, end) infinite;
+}
+
+@keyframes rogueFilmFlicker {
+  0%   { opacity: 0.96; }
+  50%  { opacity: 1; }
+  100% { opacity: 0.94; }
+}
+
+/* Tactile 6mm Analog Celluloid Film Grain Layer */
+.rogue-film-grain {
+  position: absolute;
+  inset: -4%;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.17;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.85'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  animation: rogueFilmGrainShift 0.18s steps(3, end) infinite;
+}
+
+@keyframes rogueFilmGrainShift {
+  0%   { transform: translate3d(0, 0, 0); }
+  33%  { transform: translate3d(-1.5%, 1%, 0); }
+  66%  { transform: translate3d(1%, -1.5%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+/* Full-Banner Masked & Blended Fast-Moving Monumental Kinetic Typography Sweeps */
+.rogue-kinetic-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.88) 7%, #000 17%, #000 83%, rgba(0, 0, 0, 0.88) 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.88) 7%, #000 17%, #000 83%, rgba(0, 0, 0, 0.88) 93%, transparent 100%);
+}
+
+/* True optical double-exposure blend directly against live 6mm footage underneath */
+.rogue-kinetic-layer-blend {
+  mix-blend-mode: overlay;
+}
+
+/* Translucent luminous edge sheen so letters read cleanly over dark & bright cuts */
+.rogue-kinetic-layer-edge {
+  mix-blend-mode: screen;
+}
+
+.rogue-kinetic-sweep {
+  position: absolute;
+  left: 0;
+  top: 47%;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(4.2rem, 11.4vw, 9.2rem);
+  font-weight: 800;
+  letter-spacing: 0.20em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 0 0.08em;
+  opacity: 0;
+  transform: translate3d(-120%, -50%, 0);
+  will-change: transform, opacity;
+  user-select: none;
+}
+
+.rogue-kinetic-sweep.rogue-sweep-2 {
+  top: 52%;
+}
+
+.rogue-kinetic-layer-blend .rogue-kinetic-sweep {
+  color: transparent;
+  background-image: linear-gradient(102deg, rgba(255, 245, 214, 0.34) 0%, rgba(255, 242, 198, 0.96) 36%, rgba(242, 184, 87, 0.95) 62%, rgba(255, 248, 224, 0.34) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.rogue-kinetic-layer-edge .rogue-kinetic-sweep {
+  color: rgba(255, 240, 200, 0.20);
+  -webkit-text-stroke: 1.25px rgba(255, 234, 178, 0.48);
+  text-shadow: 0 0 28px rgba(245, 176, 65, 0.22);
+}
+
+/* Fiery 6mm amber-white splice flash on rapid cut-to-cut & ignition detonation */
+.rogue-cut-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(255, 248, 214, 0.48) 0%, rgba(245, 168, 42, 0.30) 36%, rgba(217, 92, 18, 0.16) 66%, rgba(2, 8, 12, 0) 100%),
+    linear-gradient(180deg, transparent 44%, rgba(255, 246, 212, 0.38) 50%, transparent 56%);
+  opacity: 0;
+  transition: opacity 0.19s ease-out;
+}
+
+.rogue-cut-flash.is-flashing {
+  opacity: 1;
+  transition: opacity 0.02s linear;
+}
+
+#rogue-fuse-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 7;
+  pointer-events: none;
+  border-radius: 16px;
+}
+
+/* Lower-Right Title Lockup (Golden Ratio 4.5% Optical Axis matching Slides 0 & 1) */
+.rogue-title-lockup {
+  position: absolute;
+  right: clamp(28px, 4.5%, 44px);
+  bottom: clamp(22px, 5.8%, 32px);
+  max-width: clamp(300px, 38vw, 440px);
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  text-align: right;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.45s,
+              transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+}
+
+.banner-slide-rogue.is-active .rogue-title-lockup {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.rogue-title-main {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(1.00rem, 1.38vw, 1.28rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #ecc96b;
+  text-shadow: 0 2px 14px rgba(1, 7, 14, 0.96);
+}
+
+.rogue-title-sub {
+  font-family: 'Lucida Bright', 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.80rem, 0.94vw, 0.92rem);
+  line-height: 1.46;
+  color: rgba(236, 244, 252, 0.92);
+  margin: 0;
+  text-shadow: 0 1.5px 10px rgba(1, 7, 14, 0.98);
+}
+
+.rogue-title-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.rogue-meta-line {
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: rgba(212, 175, 55, 0.62);
+}
+
+.rogue-story-link {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(0.58rem, 0.68vw, 0.66rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fce09b !important;
+  text-decoration: none !important;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(2, 11, 21, 0.68);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.rogue-story-link:hover {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: rgba(252, 224, 155, 0.72);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+  .rogue-act-1,
+  .rogue-act-2,
+  .rogue-act-3,
+  .rogue-act-4 {
+    grid-template-columns: 1fr;
+  }
+  .rogue-act-1 .rogue-p-left,
+  .rogue-act-2 .rogue-p-t1,
+  .rogue-act-2 .rogue-p-t3,
+  .rogue-act-3 .rogue-stack-left,
+  .rogue-act-4 .rogue-stack-right {
+    display: none;
+  }
+  .rogue-title-lockup {
+    display: none;
+  }
+}
+
 
 
 /* ==========================================================================
@@ -32727,4 +33143,111 @@ h1.cv-hero-name,
     gap: 6px !important;
   }
 }
+
+/* ==========================================================================
+   HOMEPAGE BORDERLESS CARD HARMONY (ZERO LINE STROKES)
+   Replaces card borders & top inset hairlines with pure tonal surface depth
+   ========================================================================== */
+.journal-ticker-container,
+.journal-ticker-container:hover,
+.ref-spotlight-card,
+.ref-spotlight-card:hover,
+.ref-portals-card,
+.ref-portals-card:hover,
+.ref-top-menu-bar,
+.ref-search-input-box,
+.ref-search-input-box:focus-within,
+.ref-inset-tray,
+.ref-item-card,
+.ref-item-card:hover,
+.ref-item-thumb-box,
+.ref-menu-dropdown-menu,
+.ref-search-results-panel,
+.golden-visitor-stats,
+.stats-country-item,
+.stats-country-item:hover,
+.stats-country-item.visitor-origin-active {
+  border: none !important;
+  outline: none !important;
+}
+
+.golden-visitor-stats::before {
+  display: none !important;
+}
+
+.journal-ticker-container {
+  box-shadow: 0 10px 28px rgba(0, 6, 16, 0.40) !important;
+}
+
+.journal-ticker-container:hover {
+  box-shadow: 0 14px 34px rgba(0, 6, 16, 0.52) !important;
+}
+
+.ref-spotlight-card {
+  box-shadow: 0 16px 42px rgba(0, 8, 20, 0.46) !important;
+  isolation: isolate;
+  transform: translateZ(0);
+}
+
+/* Eliminate Chromium GPU hover scale 1px white corner bleed on Spotlight visual */
+.ref-spotlight-visual-wrap {
+  border-radius: 20px 20px 0 0 !important;
+  clip-path: inset(0 round 20px 20px 0 0);
+  isolation: isolate;
+  transform: translateZ(0);
+  box-shadow: none !important;
+}
+
+.ref-spotlight-visual-img {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.ref-spotlight-visual-wrap::after {
+  inset: -1px !important;
+  z-index: 1;
+  border-radius: 20px 20px 0 0 !important;
+  background: linear-gradient(
+    180deg,
+    rgba(2, 12, 22, 0.84) 0%,
+    rgba(2, 12, 22, 0) 24%,
+    rgba(4, 24, 40, 0) 70%,
+    #041828 100%
+  );
+  box-shadow: inset 0 0 18px 2px rgba(2, 12, 22, 0.94), inset 0 -36px 36px -4px #041828 !important;
+}
+
+.ref-item-thumb-box {
+  clip-path: inset(0 round 8px);
+  transform: translateZ(0);
+}
+
+.ref-portals-card {
+  box-shadow: 0 12px 36px rgba(0, 8, 20, 0.42) !important;
+}
+
+.ref-portals-card:hover {
+  box-shadow: 0 16px 44px rgba(0, 10, 26, 0.52) !important;
+}
+
+.ref-item-card {
+  box-shadow: 0 3px 10px rgba(0, 6, 16, 0.36) !important;
+}
+
+.ref-item-card:hover {
+  box-shadow: 0 8px 22px rgba(0, 10, 24, 0.55) !important;
+}
+
+.golden-visitor-stats {
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.55) !important;
+}
+
+.stats-country-item {
+  box-shadow: 0 3px 10px -2px rgba(0, 0, 0, 0.35) !important;
+}
+
+.stats-country-item:hover {
+  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.58) !important;
+}
+
 
