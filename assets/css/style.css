@@ -33451,6 +33451,80 @@ h1.cv-hero-name,
   .bibtex-box:hover {
     border: 1px solid rgba(212, 175, 55, 0.42) !important;
   }
+
+  /* ==========================================================================
+     MEDIA & TALKS PAGE CARDS (BORDERLESS AT REST • SMOOTH GOLD HOVER STROKE)
+     Unifies TV Talkshow stage, playlist cards, invite banner & portrait cards
+     ========================================================================== */
+  .video-stage-frame,
+  .video-playlist-item,
+  .video-playlist-item.active,
+  .talks-invite-banner,
+  .service-portrait-card {
+    border: 1px solid transparent !important;
+    outline: none !important;
+    transition:
+      border-color 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.34s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  .video-stage-frame {
+    box-shadow: 0 18px 44px rgba(0, 6, 16, 0.55) !important;
+  }
+
+  .video-playlist-item {
+    box-shadow: 0 4px 14px rgba(0, 6, 16, 0.32) !important;
+  }
+
+  .video-playlist-item.active {
+    box-shadow: 0 6px 20px rgba(0, 6, 16, 0.46) !important;
+  }
+
+  .talks-invite-banner {
+    box-shadow: 0 14px 38px rgba(0, 6, 18, 0.42) !important;
+  }
+
+  .talks-invite-img-frame {
+    border: none !important;
+    outline: none !important;
+    clip-path: inset(0 round 16px);
+    transform: translateZ(0);
+  }
+
+  .service-portrait-card {
+    box-shadow: 0 18px 46px rgba(0, 6, 16, 0.58) !important;
+    isolation: isolate;
+    transform: translateZ(0);
+  }
+
+  .service-card-media-stage {
+    border-radius: 19px 19px 0 0;
+    clip-path: inset(0 round 19px 19px 0 0);
+  }
+
+  .service-card-bottom {
+    border-top: none !important;
+  }
+
+  .video-stage-frame:hover,
+  .talks-invite-banner:hover {
+    border: 1px solid rgba(212, 175, 55, 0.48) !important;
+    box-shadow: 0 20px 48px rgba(0, 6, 18, 0.62), 0 0 20px rgba(212, 175, 55, 0.08) !important;
+  }
+
+  .video-playlist-item:hover,
+  .video-playlist-item.active:hover {
+    border: 1px solid rgba(212, 175, 55, 0.56) !important;
+    box-shadow: 0 8px 24px rgba(0, 6, 18, 0.54), 0 0 16px rgba(212, 175, 55, 0.10) !important;
+  }
+
+  .service-portrait-card:hover {
+    border: 1px solid rgba(212, 175, 55, 0.56) !important;
+    box-shadow: 0 24px 56px rgba(0, 6, 18, 0.68), 0 0 24px rgba(212, 175, 55, 0.12) !important;
+    transform: translateY(-6px) !important;
+  }
 }
 
 
