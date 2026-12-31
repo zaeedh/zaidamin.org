@@ -33250,4 +33250,79 @@ h1.cv-hero-name,
   box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.58) !important;
 }
 
+/* ==========================================================================
+   ARTICLE PAGES & ARCHIVE CARDS BORDERLESS HARMONY (ZERO LINE STROKES)
+   Applies permanently to all article listing cards, reader cards, figures,
+   epigraphs, callouts, author bio cards, and future CMS articles
+   ========================================================================== */
+.article-card,
+.article-card:hover,
+.article-card-spotlight,
+.article-card-spotlight:hover,
+.article-card-thumb-wrap,
+.article-hero-banner,
+.article-author-bio-card,
+.scholar-hero-block,
+.article-reader-body [class*="-card"],
+.article-reader-body [class*="-card"]:hover,
+.article-reader-body [class*="-box"],
+.article-reader-body [class*="-box"]:hover,
+.article-reader-body .scholar-epigraph,
+.article-reader-body .scholar-epigraph:hover,
+.article-reader-body [class$="-epigraph"],
+.article-reader-body [class$="-epigraph"]:hover,
+.article-reader-body .article-callout,
+.article-reader-body .citation-box,
+.article-reader-body .pb-route-stop,
+.article-reader-body [class*="-list"] > li,
+.article-reader-body figure,
+.article-reader-body figure:hover,
+.article-reader-body figure img,
+.article-reader-body figure.fig-full img,
+.article-reader-body img.fig-full,
+.article-reader-body .video-container,
+.article-reader-body pre,
+.article-reader-body pre.code-block,
+.article-reader-body .latex-math-block,
+.article-reader-body > div[style*="border-radius"],
+.article-reader-body div[style*="border-radius"][style*="padding"],
+.cms-visual-editor .scholar-epigraph,
+.cms-visual-editor [class$="-epigraph"],
+.cms-visual-editor [class*="-card"],
+.cms-visual-editor [class*="-box"] {
+  border: none !important;
+  outline: none !important;
+}
+
+.article-card {
+  box-shadow: 0 10px 28px rgba(0, 6, 16, 0.42) !important;
+}
+
+.article-card:hover {
+  box-shadow: 0 16px 38px rgba(0, 6, 16, 0.60) !important;
+}
+
+.article-card-spotlight {
+  box-shadow: 0 12px 34px rgba(0, 8, 22, 0.52) !important;
+}
+
+.article-card-thumb-wrap {
+  box-shadow: none !important;
+  clip-path: inset(0 round 10px);
+  transform: translateZ(0);
+}
+
+.article-reader-body [class*="-summary-card"],
+.article-reader-body [class*="-panel-card"],
+.article-reader-body [class*="-pillar-card"],
+.article-reader-body [class*="-stat-card"],
+.article-reader-body [class*="-resource-card"],
+.article-reader-body [class*="-student-card"],
+.article-reader-body .scholar-epigraph,
+.article-reader-body [class$="-epigraph"],
+.article-author-bio-card {
+  box-shadow: 0 10px 30px rgba(0, 6, 16, 0.40) !important;
+}
+
+
 
