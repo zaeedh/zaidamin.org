@@ -33525,6 +33525,79 @@ h1.cv-hero-name,
     box-shadow: 0 24px 56px rgba(0, 6, 18, 0.68), 0 0 24px rgba(212, 175, 55, 0.12) !important;
     transform: translateY(-6px) !important;
   }
+
+  /* ==========================================================================
+     HOMEPAGE BUTTONS (BORDERLESS AT REST • SMOOTH GOLD HOVER STROKE)
+     Uses 1px solid transparent at rest for zero layout shift & silky hover glow
+     ========================================================================== */
+  .top-link-pill,
+  .ref-bookmark-icon,
+  .spotlight-btn-gold,
+  .spotlight-btn-secondary,
+  .spotlight-btn-secondary.spotlight-btn-meta,
+  .ref-menu-tab,
+  .ref-menu-tab.active,
+  .ref-item-btn,
+  .tray-shuffle-btn,
+  .tray-shuffle-btn.active,
+  .tray-nav-btn,
+  .rogue-story-link,
+  .stats-live-badge,
+  .stats-pill,
+  .scroll-to-top-btn {
+    border: 1px solid transparent !important;
+    outline: none !important;
+    transition:
+      border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      background 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.28s ease,
+      box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  .spotlight-btn-secondary,
+  .spotlight-btn-secondary.spotlight-btn-meta {
+    background: rgba(3, 16, 28, 0.82) !important;
+    box-shadow: 0 4px 14px rgba(0, 6, 16, 0.34) !important;
+  }
+
+  .ref-item-btn {
+    background: rgba(212, 175, 55, 0.11) !important;
+    box-shadow: 0 3px 10px rgba(0, 6, 16, 0.30) !important;
+  }
+
+  .tray-shuffle-btn,
+  .tray-nav-btn {
+    background: rgba(6, 22, 38, 0.90) !important;
+    box-shadow: 0 3px 10px rgba(0, 6, 16, 0.34) !important;
+  }
+
+  .scroll-to-top-btn {
+    box-shadow: 0 10px 26px -4px rgba(0, 0, 0, 0.72) !important;
+  }
+
+  .top-link-pill:hover,
+  .ref-bookmark-icon:hover,
+  .spotlight-btn-secondary:hover,
+  .spotlight-btn-secondary.spotlight-btn-meta:hover,
+  .ref-menu-tab:hover,
+  .ref-menu-tab.active:hover,
+  .ref-item-btn:hover,
+  .tray-shuffle-btn:hover,
+  .tray-shuffle-btn.active:hover,
+  .tray-nav-btn:hover,
+  .rogue-story-link:hover,
+  .stats-live-badge:hover,
+  .stats-pill:hover,
+  .scroll-to-top-btn:hover {
+    border: 1px solid rgba(212, 175, 55, 0.64) !important;
+    box-shadow: 0 8px 22px rgba(0, 6, 18, 0.52), 0 0 16px rgba(212, 175, 55, 0.16) !important;
+  }
+
+  .spotlight-btn-gold:hover {
+    border: 1px solid rgba(254, 240, 138, 0.85) !important;
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.44) !important;
+  }
 }
 
 
